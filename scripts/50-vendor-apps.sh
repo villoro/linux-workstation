@@ -44,7 +44,7 @@ pkg_install_file() {
 # apt needs the extension to match the format: .asc = armored, .gpg = binary.
 fetch_key() {
     local ext=gpg
-    curl -fsLS -o "$TMP/$1.key" "$2"
+    fetch -o "$TMP/$1.key" "$2"
     grep -q 'BEGIN PGP PUBLIC KEY BLOCK' "$TMP/$1.key" && ext=asc
     KEY_PATH="$KEYRINGS/$1.$ext"
     sudo install -d -m 0755 "$KEYRINGS"
@@ -63,7 +63,7 @@ apt_source() {
     } | sudo tee "/etc/apt/sources.list.d/$name.sources" >/dev/null
 }
 # yum_repo <name> <url-of-.repo-file>
-yum_repo() { curl -fsLS "$2" | sudo tee "/etc/yum.repos.d/$1.repo" >/dev/null; }
+yum_repo() { fetch "$2" | sudo tee "/etc/yum.repos.d/$1.repo" >/dev/null; }
 
 # vendor_app <label> <check-pkg> <install-pkgs...>; needs repo_<label> defined first
 vendor_app() {
@@ -128,7 +128,7 @@ vendor_app tailscale tailscale tailscale
 install_url() { # <label> <check-pkg> <url> <file>
     if is_installed "$2"; then log "$1: already installed"; return; fi
     log "$1: downloading $3"
-    ( curl -fsLS -o "$TMP/$4" "$3" && pkg_install_file "$TMP/$4" ) || { warn "$1: failed"; FAILED+=("$1"); }
+    ( fetch -o "$TMP/$4" "$3" && pkg_install_file "$TMP/$4" ) || { warn "$1: failed"; FAILED+=("$1"); }
 }
 
 if [[ $PKG_MANAGER == apt ]]; then

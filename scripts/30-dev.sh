@@ -20,14 +20,14 @@ if have uv; then
     log "uv: already installed"
 else
     log "uv: installing"
-    curl -fsLS https://astral.sh/uv/install.sh | sh
+    run_remote_script https://astral.sh/uv/install.sh sh
 fi
 
 if [[ -s "$NVM_DIR/nvm.sh" ]]; then
     log "nvm: already installed"
 else
     log "nvm $NVM_VERSION: installing"
-    curl -fsLS "https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh" | bash
+    run_remote_script "https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh" bash
 fi
 # nvm.sh is not safe under `set -u`.
 set +u
@@ -46,7 +46,7 @@ if have claude; then
     log "claude: already installed"
 else
     log "claude: installing (native installer)"
-    curl -fsLS https://claude.ai/install.sh | bash
+    run_remote_script https://claude.ai/install.sh bash
 fi
 
 if have codex; then
