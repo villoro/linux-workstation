@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Shared helpers. Source this file; do not execute it.
+
+log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33mWARN:\033[0m %s\n' "$*" >&2; }
+die()  { printf '\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+# Sets DISTRO_ID and PKG_MANAGER (apt|dnf) from /etc/os-release.
+detect_distro() {
+    [[ -r /etc/os-release ]] || die "Cannot read /etc/os-release"
+    # shellcheck disable=SC1091
+    . /etc/os-release
+    DISTRO_ID="${ID:-unknown}"
+    local family=" ${ID:-} ${ID_LIKE:-} "
+    case "$family" in
+        *" debian "*|*" ubuntu "*) PKG_MANAGER=apt ;;
+        *" fedora "*|*" rhel "*)   PKG_MANAGER=dnf ;;
+        *) die "Unsupported distro: ${PRETTY_NAME:-$DISTRO_ID}" ;;
+    esac
+    export DISTRO_ID PKG_MANAGER
+}
+
+# Print entries of a package list file: strips comments and blank lines.
+read_list() {
+    sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"
+}
