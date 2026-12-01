@@ -14,7 +14,7 @@ LIST="${FLATPAK_LIST:-$ROOT/packages/flatpak.txt}"
 if ! have flatpak; then
     log "Installing flatpak"
     case "$PKG_MANAGER" in
-        apt) sudo apt-get install -y flatpak ;;
+        apt) sudo apt-get update && sudo apt-get install -y flatpak ;;
         dnf) sudo dnf install -y flatpak ;;
     esac
 fi
