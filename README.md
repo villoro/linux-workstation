@@ -1,51 +1,81 @@
 # linux-workstation
 
-Everything needed to take a fresh Linux machine to my working setup:
-install scripts, portable config files and troubleshooting docs.
-
-> Status: scaffolding. Scripts and configs are added incrementally via PRs.
+Everything needed to take a fresh Linux machine to my working setup: install scripts,
+portable config files and troubleshooting docs.
 
 ## Supported systems
 
-| Distro | Package manager | Machine |
-|---|---|---|
-| Pop!_OS 24.04 (COSMIC) | apt + flatpak | main work machine |
-| Fedora COSMIC | dnf + flatpak | old work laptop (locked BIOS, Secure Boot) |
+| Distro | Package manager | Machine | Tested |
+|---|---|---|---|
+| Pop!_OS 24.04 (COSMIC) | apt + flatpak | main work machine | in a Ubuntu 24.04 container; installed here by hand |
+| Fedora COSMIC | dnf + flatpak | old work laptop (locked BIOS, Secure Boot) | in a Fedora 43 container only, **not yet on the real laptop** |
 
-## Planned layout
-
-```
-bootstrap.sh     # single entry point; detects distro, dispatches
-scripts/         # idempotent install steps (bash)
-packages/        # apt.txt, dnf.txt, flatpak.txt - data, not logic
-dotfiles/        # chezmoi source directory
-docs/            # setup notes, troubleshooting, decisions
-```
-
-## Principles
-
-- **Bash only**, no dependencies beyond what a fresh install has (plus git).
-- **Idempotent**: re-running any script is safe.
-- **No root**: scripts call `sudo` only where needed.
-- **Data separate from logic**: package lists live in `packages/`.
-- **Public repo: no secrets, ever.** Keys and tokens are restored manually
-  (see `docs/`).
-- Dotfiles are managed with [chezmoi](https://www.chezmoi.io/) so
-  per-machine/per-distro differences use templates.
+The flatpak step (40) and desktop pieces (COSMIC, Secure Boot, drivers) can't be tested in
+containers. See [docs/testing.md](docs/testing.md).
 
 ## Usage
 
-Not available yet. Once `bootstrap.sh` exists:
-
 ```bash
 git clone https://github.com/villoro/linux-workstation.git ~/GIT/linux-workstation
-cd ~/GIT/linux-workstation && ./bootstrap.sh
+cd ~/GIT/linux-workstation
+./bootstrap.sh --dry-run      # list the steps, change nothing
+./bootstrap.sh                # run everything (asks for sudo when needed)
+./bootstrap.sh --only 10,20   # run only some steps (by number)
 ```
+
+Re-running is safe: each step skips what is already installed.
+
+| Step | Script | Does |
+|---|---|---|
+| 10 | `scripts/10-packages.sh` | base CLI tools from `packages/apt.txt` / `dnf.txt` |
+| 20 | `scripts/20-chezmoi.sh` | installs chezmoi, points it at `dotfiles/` (does **not** apply) |
+| 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
+| 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt` |
+| 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby |
+
+After bootstrap, apply the dotfiles (git config + COSMIC settings) yourself, and do the
+[manual steps](docs/manual-setup.md) (logins, keys):
+
+```bash
+chezmoi diff     # review first: apply overwrites and changes the live desktop
+chezmoi apply
+```
+
+## Layout
+
+```
+bootstrap.sh     # entry point: detects distro, runs scripts/NN-*.sh in order
+scripts/         # install steps (bash, idempotent) + lib.sh helpers
+packages/        # apt.txt, dnf.txt, flatpak.txt - package names as data
+dotfiles/        # chezmoi source directory (gitconfig, COSMIC settings)
+tests/           # docker-test.sh: run bootstrap in a clean container
+docs/            # setup notes, testing, Fedora Secure Boot, COSMIC
+```
+
+## Docs
+
+- [docs/README.md](docs/README.md): index
+- [docs/testing.md](docs/testing.md): container tests, linting
+- [docs/dev-environment.md](docs/dev-environment.md), [docs/cosmic.md](docs/cosmic.md),
+  [docs/manual-setup.md](docs/manual-setup.md),
+  [docs/secure-boot-fedora.md](docs/secure-boot-fedora.md)
+
+## Principles
+
+- **Bash only**, no dependencies beyond what a fresh install has (plus git and curl).
+- **Idempotent**: re-running any script is safe.
+- **No root**: scripts call `sudo` only where needed.
+- **Data separate from logic**: package lists live in `packages/` (vendor-repo apps in
+  step 50 are the documented exception).
+- **Public repo: no secrets, ever.** Keys and tokens are restored by hand.
+- Dotfiles use [chezmoi](https://www.chezmoi.io/); per-machine differences are templates.
+- Vendor installers (`curl | sh`, vendor repos) are used on purpose; each is listed in the
+  scripts so they can be reviewed.
 
 ## Contributing (to myself)
 
-`main` only gets this initial scaffold directly; all further changes go
-through pull requests. See [AGENTS.md](AGENTS.md).
+`main` is protected: changes go through PRs, squash-merge only, and CI must pass
+(`shellcheck`, plus the Docker distro tests). See [AGENTS.md](AGENTS.md).
 
 ## License
 
