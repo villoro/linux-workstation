@@ -1,0 +1,15 @@
+# Base CLI packages for Fedora. One per line; # for comments.
+# Lines starting with @ are dnf groups.
+# NOTE: not yet tested on Fedora - verify names there.
+git
+gh
+curl
+wget
+jq
+tree
+unzip
+htop
+btop
+keychain
+@development-tools
+# TODO(fedora): 7z support. Fedora replaced p7zip with `7zip` - verify name and RAR support.
