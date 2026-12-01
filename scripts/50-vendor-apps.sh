@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# Apps that come from vendor repos or direct downloads: Docker, Brave, Chrome,
+# Sublime Text/Merge, Tailscale, MEGAsync, Tabby. Works on apt and dnf distros.
+# Each app is skipped if its main package is already installed, so re-running
+# is safe. Adding a repo means trusting that vendor's signing key.
+set -euo pipefail
+
+ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+# shellcheck source=scripts/lib.sh
+. "$ROOT/scripts/lib.sh"
+[[ -n "${PKG_MANAGER:-}" ]] || detect_distro
+# shellcheck disable=SC1091
+. /etc/os-release
+
+TABBY_VERSION="1.0.238"
+# Ubuntu codename for apt repos (Pop!_OS sets UBUNTU_CODENAME).
+CODENAME="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
+KEYRINGS=/etc/apt/keyrings
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+is_installed() {
+    case "$PKG_MANAGER" in
+        apt) dpkg -s "$1" >/dev/null 2>&1 ;;
+        dnf) rpm -q "$1" >/dev/null 2>&1 ;;
+    esac
+}
+pkg_install() {
+    case "$PKG_MANAGER" in
+        apt) sudo apt-get update && sudo apt-get install -y "$@" ;;
+        dnf) sudo dnf install -y "$@" ;;
+    esac
+}
+# Local package files: no `apt-get update` (a just-installed vendor package such
+# as megasync may add its own repo, and refreshing it can fail on key setup).
+pkg_install_file() {
+    case "$PKG_MANAGER" in
+        apt) sudo apt-get install -y "$@" ;;
+        dnf) sudo dnf install -y "$@" ;;
+    esac
+}
+# fetch_key <name> <url>: stores the key in $KEYRINGS and sets KEY_PATH.
+# apt needs the extension to match the format: .asc = armored, .gpg = binary.
+fetch_key() {
+    local ext=gpg
+    curl -fsLS -o "$TMP/$1.key" "$2"
+    grep -q 'BEGIN PGP PUBLIC KEY BLOCK' "$TMP/$1.key" && ext=asc
+    KEY_PATH="$KEYRINGS/$1.$ext"
+    sudo install -d -m 0755 "$KEYRINGS"
+    sudo install -m 0644 "$TMP/$1.key" "$KEY_PATH"
+}
+# apt_source <name> <uri> <suite> [components]: writes a deb822 source file
+# (uses KEY_PATH from the preceding fetch_key)
+apt_source() {
+    local name="$1" uri="$2" suite="$3" comps="${4:-}"
+    {
+        echo "Types: deb"
+        echo "URIs: $uri"
+        echo "Suites: $suite"
+        [[ -z "$comps" ]] || echo "Components: $comps"
+        echo "Signed-By: $KEY_PATH"
+    } | sudo tee "/etc/apt/sources.list.d/$name.sources" >/dev/null
+}
+# yum_repo <name> <url-of-.repo-file>
+yum_repo() { curl -fsLS "$2" | sudo tee "/etc/yum.repos.d/$1.repo" >/dev/null; }
+
+# vendor_app <label> <check-pkg> <install-pkgs...>; needs repo_<label> defined first
+vendor_app() {
+    local label="$1" check="$2"; shift 2
+    if is_installed "$check"; then log "$label: already installed"; return; fi
+    log "$label: adding repo and installing"
+    "repo_$label"
+    pkg_install "$@"
+}
+
+repo_docker() {
+    if [[ $PKG_MANAGER == apt ]]; then
+        fetch_key docker https://download.docker.com/linux/ubuntu/gpg
+        apt_source docker https://download.docker.com/linux/ubuntu "$CODENAME" stable
+    else
+        yum_repo docker https://download.docker.com/linux/fedora/docker-ce.repo
+    fi
+}
+repo_brave() {
+    if [[ $PKG_MANAGER == apt ]]; then
+        fetch_key brave https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+        apt_source brave https://brave-browser-apt-release.s3.brave.com stable main
+    else
+        yum_repo brave https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+    fi
+}
+repo_chrome() {
+    if [[ $PKG_MANAGER == apt ]]; then
+        fetch_key chrome https://dl.google.com/linux/linux_signing_key.pub
+        apt_source chrome https://dl.google.com/linux/chrome/deb/ stable main
+    else
+        printf '%s\n' '[google-chrome]' 'name=google-chrome' \
+            'baseurl=https://dl.google.com/linux/chrome/rpm/stable/x86_64' \
+            'enabled=1' 'gpgcheck=1' 'gpgkey=https://dl.google.com/linux/linux_signing_key.pub' |
+            sudo tee /etc/yum.repos.d/google-chrome.repo >/dev/null
+    fi
+}
+repo_sublime() {
+    if [[ $PKG_MANAGER == apt ]]; then
+        fetch_key sublime https://download.sublimetext.com/sublimehq-pub.gpg
+        apt_source sublime https://download.sublimetext.com/ apt/stable/
+    else
+        sudo rpm --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg
+        yum_repo sublime https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
+    fi
+}
+repo_tailscale() {
+    if [[ $PKG_MANAGER == apt ]]; then
+        fetch_key tailscale "https://pkgs.tailscale.com/stable/ubuntu/$CODENAME.noarmor.gpg"
+        apt_source tailscale https://pkgs.tailscale.com/stable/ubuntu "$CODENAME" main
+    else
+        yum_repo tailscale https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+    fi
+}
+
+vendor_app docker docker-ce docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+vendor_app brave brave-browser brave-browser
+vendor_app chrome google-chrome-stable google-chrome-stable
+vendor_app sublime sublime-text sublime-text sublime-merge
+vendor_app tailscale tailscale tailscale
+
+# --- Direct package downloads (no repo added by us) ---
+install_url() { # <label> <check-pkg> <url> <file>
+    if is_installed "$2"; then log "$1: already installed"; return; fi
+    log "$1: downloading $3"
+    curl -fsLS -o "$TMP/$4" "$3"
+    pkg_install_file "$TMP/$4"
+}
+
+if [[ $PKG_MANAGER == apt ]]; then
+    # MEGA's installed package also adds its own apt repo for updates.
+    install_url megasync megasync \
+        "https://mega.nz/linux/repo/xUbuntu_${VERSION_ID}/amd64/megasync-xUbuntu_${VERSION_ID}_amd64.deb" megasync.deb
+    install_url tabby tabby-terminal \
+        "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.deb" tabby.deb
+else
+    install_url megasync megasync \
+        "https://mega.nz/linux/repo/Fedora_${VERSION_ID}/x86_64/megasync-Fedora_${VERSION_ID}.x86_64.rpm" megasync.rpm
+    install_url tabby tabby-terminal \
+        "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
+fi
+
+log "Vendor apps done. For Docker without sudo: sudo usermod -aG docker \$USER (then re-login)."
