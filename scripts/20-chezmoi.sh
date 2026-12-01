@@ -20,7 +20,14 @@ if [[ -f "$HOME/.config/chezmoi/chezmoi.toml" ]]; then
     log "chezmoi already initialised"
 else
     log "Initialising chezmoi with source $ROOT/dotfiles"
-    chezmoi init --source "$ROOT/dotfiles"
+    args=(--source "$ROOT/dotfiles")
+    # Non-interactive (CI/containers): supply answers via env instead of the prompts.
+    if [[ -n "${CHEZMOI_NAME:-}" && -n "${CHEZMOI_EMAIL:-}" ]]; then
+        args+=(--promptString "Git author name=$CHEZMOI_NAME,Git author email=$CHEZMOI_EMAIL")
+    elif [[ ! -t 0 ]]; then
+        die "No TTY: set CHEZMOI_NAME and CHEZMOI_EMAIL to run non-interactively"
+    fi
+    chezmoi init "${args[@]}"
 fi
 
 log "Next: chezmoi diff, then chezmoi apply"
