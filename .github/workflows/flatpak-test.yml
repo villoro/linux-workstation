@@ -1,0 +1,33 @@
+name: Flatpak test
+# Step 40 (flatpak) can't run in the Docker distro tests, so it runs here on a real runner VM.
+# Heavy (several GB), so: only when flatpak-related files change, or on demand (no schedule).
+on:
+  pull_request:
+    paths:
+      - packages/flatpak.txt
+      - scripts/40-flatpak.sh
+      - scripts/lib.sh
+      - bootstrap.sh
+      - .github/workflows/flatpak-test.yml
+  workflow_dispatch:
+
+concurrency:
+  group: flatpak-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bootstrap step 40
+        run: ./bootstrap.sh --only 40
+      - name: Verify every app is installed
+        run: |
+          for id in $(sed -e 's/#.*//' -e '/^[[:space:]]*$/d' packages/flatpak.txt); do
+            flatpak info --user "$id" >/dev/null || { echo "MISSING: $id"; exit 1; }
+            echo "ok: $id"
+          done
+      - name: Second run is a no-op
+        run: ./bootstrap.sh --only 40 | grep -c 'already installed'
