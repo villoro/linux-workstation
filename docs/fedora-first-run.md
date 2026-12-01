@@ -1,0 +1,69 @@
+# First run on the real Fedora laptop
+
+Containers have already run steps 10, 20, 25, 30 and 50 on Fedora 43, and step 40 ran on an
+Ubuntu runner VM. What they **cannot** check is the real machine. This is the checklist for
+that first run. Anything that fails: record it in `docs/` (symptom, cause, fix, Fedora version).
+
+## Before
+
+- Fedora version: `cat /etc/os-release | head -3`. Tested: 43. MEGA RPM URLs were checked for 43, 44
+  and 45 only; on another version the MEGA download may 404 (the other apps still install).
+- COSMIC version: `cosmic-comp --version`. The COSMIC dotfiles were written on Pop!_OS'
+  COSMIC (1.x pre-release builds); Fedora's may differ.
+- Secure Boot state: `mokutil --sb-state` (see [secure-boot-fedora.md](secure-boot-fedora.md)).
+- `sudo` works, network works, `git` installed (`sudo dnf install -y git`).
+
+## Run
+
+```bash
+git clone https://github.com/villoro/linux-workstation.git ~/GIT/linux-workstation
+cd ~/GIT/linux-workstation
+./bootstrap.sh --dry-run          # see the steps
+./bootstrap.sh 2>&1 | tee ~/bootstrap.log
+```
+
+Needs a terminal: step 20 asks for your git name and email. Then open a **new shell**
+(PATH/nvm/aliases). Each step is safe to re-run, and a failing app in step 50 doesn't stop
+the others; it is listed at the end.
+
+## Check
+
+| Step | Check |
+|---|---|
+| 10 | `git --version && gh --version && btop --version && 7z i | head -3` |
+| 20 | `chezmoi --version && cat ~/.config/chezmoi/chezmoi.toml` |
+| 25 | `type up claude codex cdg` after `chezmoi apply` (aliases come from the dotfiles) |
+| 30 | `uv --version && node --version && claude --version && codex --version && prek --version` |
+| 40 | `flatpak list --user --app` shows Slack, Obsidian, Spotify, Dropbox, VLC |
+| 50 | `rpm -q docker-ce brave-browser google-chrome-stable sublime-text sublime-merge tailscale megasync tabby-terminal` |
+
+Docker without sudo: `sudo usermod -aG docker $USER`, log out and in, `docker run --rm hello-world`.
+
+## Dotfiles (review first!)
+
+```bash
+chezmoi diff        # read it
+chezmoi apply       # changes the live COSMIC desktop immediately
+```
+
+Expect on the first apply: keyboard layout `es` / variant `cat` (override
+`xkb_layout` / `xkb_variant` under `[data]` in `~/.config/chezmoi/chezmoi.toml` if this
+laptop's keyboard differs), panel/dock layout, pinned apps (apps not installed yet show
+no icon), terminal and clock settings.
+
+## Known risks (not yet verified on real Fedora)
+
+- **MEGA** (step 50): its rpm runs `sysctl` in a scriptlet; in the container that was shimmed.
+  If the install reports a failed transaction, check `rpm -q megasync` before assuming the
+  package is missing.
+- **Flatpak** (step 40): uses a per-user Flathub remote (`flatpak remote-add --user`), which
+  avoids Fedora's filtered system remote. Verify `flatpak remotes --user` shows `flathub`.
+- **COSMIC config** on Fedora's COSMIC build: confirm the panel, dock and keyboard apply and
+  nothing crashes. If it misbehaves, `chezmoi forget` the offending path and tell me which one.
+- **Tailscale/Docker** need services: `sudo systemctl enable --now docker tailscaled`.
+  (Not done by bootstrap yet.)
+
+## What to send back if something fails
+
+`~/bootstrap.log`, `cat /etc/os-release`, `cosmic-comp --version`, `mokutil --sb-state`, and
+the exact failing command.
