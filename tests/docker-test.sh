@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run bootstrap.sh in a clean container to test a distro without a spare machine.
 # Usage: tests/docker-test.sh <ubuntu|fedora> [--only 10,20,...]
-# Default steps skip 40 (flatpak): it needs user namespaces/network installs that
+# Default steps (10,20,25,30,50) skip 40 (flatpak): it needs user namespaces/network installs that
 # containers don't give. Needs docker. The repo is mounted read-only.
 set -euo pipefail
 
@@ -17,7 +17,7 @@ case "${1:-}" in
 esac
 shift
 ARGS=("$@")
-[[ " ${ARGS[*]} " == *" --only "* ]] || ARGS+=(--only "10,20,30,50")
+[[ " ${ARGS[*]} " == *" --only "* ]] || ARGS+=(--only "10,20,25,30,50")
 
 # Same uid as the repo owner so the (possibly 0700) mount stays readable.
 UID_HOST="$(id -u)"
@@ -27,4 +27,10 @@ docker run --rm -v "$ROOT:/repo:ro" -e CHEZMOI_NAME="Test User" -e CHEZMOI_EMAIL
     useradd -u $UID_HOST -m tester
     echo 'tester ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/tester
     su tester -c 'cd /repo && ./bootstrap.sh ${ARGS[*]}'
+    if [[ ' ${ARGS[*]} ' =~ [\ ,]25[\ ,] ]]; then
+        echo '==> Verifying dotfiles apply and the shell loads them'
+        su tester -c 'export PATH=\$HOME/.local/bin:\$PATH
+            chezmoi apply --force
+            bash -ic \"type -t up claude codex && alias cdg && alias up\"'
+    fi
 "
