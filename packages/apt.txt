@@ -1,0 +1,15 @@
+# Base CLI packages for Debian/Ubuntu/Pop!_OS. One per line; # for comments.
+# Things that ship with Pop!_OS by default (rsync, openvpn, ...) are omitted.
+git
+gh
+curl
+wget
+jq
+tree
+unzip
+p7zip-full
+p7zip-rar
+htop
+btop
+keychain
+build-essential
