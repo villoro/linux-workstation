@@ -1,0 +1,10 @@
+{{- /* Keyboard layout per machine: set xkb_layout / xkb_variant under [data] in ~/.config/chezmoi/chezmoi.toml ("" = no variant) */ -}}
+(
+    rules: "",
+    model: "",
+    layout: {{ if hasKey . "xkb_layout" }}{{ .xkb_layout | quote }}{{ else }}"es"{{ end }},
+    variant: {{ if hasKey . "xkb_variant" }}{{ .xkb_variant | quote }}{{ else }}"cat"{{ end }},
+    options: None,
+    repeat_delay: 600,
+    repeat_rate: 25,
+)
