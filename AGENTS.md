@@ -5,7 +5,9 @@ Repo purpose and layout: see [README.md](README.md). This file is for AI agents
 
 ## Rules
 
-- Work on a branch and open a PR; never push to `main` (except the initial commit).
+- Work on a branch and open a PR. `main` is protected (squash-merge only, `shellcheck`
+  must pass); direct pushes are rejected. Branch from `main`, not from another PR's
+  branch: a stacked PR merges into its base branch and never reaches `main`.
 - **Never commit secrets or personal data.** The repo is public.
 - Scripts: bash, `set -euo pipefail`, idempotent, no running as root,
   must pass `shellcheck`.
