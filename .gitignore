@@ -1,0 +1,23 @@
+# Secrets - this repo is public, never commit these
+.env
+.env.*
+*.key
+*.pem
+*.age
+id_*
+*.gpg
+secrets/
+
+# Machine-local overrides
+*.local
+local/
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
