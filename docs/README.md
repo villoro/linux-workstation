@@ -5,6 +5,7 @@ Troubleshooting notes and decisions. One file per topic; for each problem record
 
 ## Index
 
+- [app-settings.md](app-settings.md): Sublime Text and Tabby settings (`create_` files)
 - [cosmic.md](cosmic.md): COSMIC desktop settings managed by chezmoi
 - [shell.md](shell.md): shell aliases/functions and how they are loaded
 - [dev-environment.md](dev-environment.md): how dev tools are installed
