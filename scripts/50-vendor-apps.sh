@@ -16,6 +16,7 @@ TABBY_VERSION="1.0.238"
 # Ubuntu codename for apt repos (Pop!_OS sets UBUNTU_CODENAME).
 CODENAME="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
 KEYRINGS=/etc/apt/keyrings
+FAILED=()   # apps whose install failed; reported at the end so one failure doesn't block the rest
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -69,8 +70,7 @@ vendor_app() {
     local label="$1" check="$2"; shift 2
     if is_installed "$check"; then log "$label: already installed"; return; fi
     log "$label: adding repo and installing"
-    "repo_$label"
-    pkg_install "$@"
+    ( "repo_$label" && pkg_install "$@" ) || { warn "$label: failed"; FAILED+=("$label"); }
 }
 
 repo_docker() {
@@ -128,8 +128,7 @@ vendor_app tailscale tailscale tailscale
 install_url() { # <label> <check-pkg> <url> <file>
     if is_installed "$2"; then log "$1: already installed"; return; fi
     log "$1: downloading $3"
-    curl -fsLS -o "$TMP/$4" "$3"
-    pkg_install_file "$TMP/$4"
+    ( curl -fsLS -o "$TMP/$4" "$3" && pkg_install_file "$TMP/$4" ) || { warn "$1: failed"; FAILED+=("$1"); }
 }
 
 if [[ $PKG_MANAGER == apt ]]; then
@@ -145,4 +144,7 @@ else
         "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
 fi
 
+if (( ${#FAILED[@]} )); then
+    die "Failed: ${FAILED[*]} (the rest were installed; fix and re-run)"
+fi
 log "Vendor apps done. For Docker without sudo: sudo usermod -aG docker \$USER (then re-login)."

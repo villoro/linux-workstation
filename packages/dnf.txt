@@ -1,6 +1,6 @@
 # Base CLI packages for Fedora. One per line; # for comments.
 # Lines starting with @ are dnf groups.
-# NOTE: not yet tested on Fedora - verify names there.
+# Verified on Fedora 43 (tests/docker-test.sh fedora --only 10).
 git
 gh
 curl
@@ -8,10 +8,10 @@ wget
 jq
 tree
 unzip
+7zip
 htop
 btop
 keychain
 @development-tools
 keepassxc
 solaar
-# TODO(fedora): 7z support. Fedora replaced p7zip with `7zip` - verify name and RAR support.
