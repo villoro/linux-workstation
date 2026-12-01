@@ -9,7 +9,7 @@ tests/docker-test.sh fedora --only 10   # just the base packages
 IMAGE=fedora:44 tests/docker-test.sh fedora
 ```
 
-Needs docker. The repo is mounted read-only and the run is as a non-root sudo user,
+Needs docker. CI (`.github/workflows/distro-tests.yml`) runs this for both distros on every PR. The repo is mounted read-only and the run is as a non-root sudo user,
 like a real machine. Takes several minutes (it really downloads and installs).
 
 **Not covered by containers:** step 40 (flatpak), systemd services, the desktop

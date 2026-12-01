@@ -26,3 +26,19 @@ detect_distro() {
 read_list() {
     sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"
 }
+
+# curl with retries, for flaky networks (CI runners, vendor mirrors).
+fetch() { curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors "$@"; }
+
+# run_remote_script <url> <sh|bash> [args...]: download to a file (with retries), then run it.
+# Safer than `curl | sh`: a dropped connection can't execute a truncated script.
+run_remote_script() {
+    local url="$1" shell="$2" tmp
+    shift 2
+    tmp="$(mktemp)"
+    fetch -o "$tmp" "$url" || { rm -f "$tmp"; die "Download failed: $url"; }
+    "$shell" "$tmp" "$@"
+    local rc=$?
+    rm -f "$tmp"
+    return $rc
+}

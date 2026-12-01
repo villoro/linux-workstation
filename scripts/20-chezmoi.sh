@@ -13,7 +13,7 @@ export PATH="$BIN_DIR:$PATH"
 if ! have chezmoi; then
     log "Installing chezmoi to $BIN_DIR (official installer)"
     mkdir -p "$BIN_DIR"
-    curl -fsLS https://get.chezmoi.io | sh -s -- -b "$BIN_DIR"
+    run_remote_script https://get.chezmoi.io sh -b "$BIN_DIR"
 fi
 
 if [[ -f "$HOME/.config/chezmoi/chezmoi.toml" ]]; then
