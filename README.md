@@ -74,8 +74,9 @@ docs/            # setup notes, testing, Fedora Secure Boot, COSMIC
 
 ## Contributing (to myself)
 
-`main` is protected: changes go through PRs, squash-merge only, and CI must pass
-(`shellcheck`, plus the Docker distro tests). See [AGENTS.md](AGENTS.md).
+`main` is protected: changes go through PRs, squash-merge only, and `shellcheck` must
+pass. The Docker distro tests also run on every PR (not required yet). See
+[AGENTS.md](AGENTS.md).
 
 ## License
 
