@@ -12,4 +12,6 @@ htop
 btop
 keychain
 @development-tools
+keepassxc
+solaar
 # TODO(fedora): 7z support. Fedora replaced p7zip with `7zip` - verify name and RAR support.

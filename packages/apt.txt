@@ -13,3 +13,5 @@ htop
 btop
 keychain
 build-essential
+keepassxc
+solaar
