@@ -29,11 +29,12 @@ Re-running is safe: each step skips what is already installed.
 |---|---|---|
 | 10 | `scripts/10-packages.sh` | base CLI tools from `packages/apt.txt` / `dnf.txt` |
 | 20 | `scripts/20-chezmoi.sh` | installs chezmoi, points it at `dotfiles/` (does **not** apply) |
+| 25 | `scripts/25-shell.sh` | makes `~/.bashrc` load `~/.bashrc.d/` (where the dotfiles put my aliases) |
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt` |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby |
 
-After bootstrap, apply the dotfiles (git config + COSMIC settings) yourself, and do the
+After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the
 [manual steps](docs/manual-setup.md) (logins, keys):
 
 ```bash
@@ -47,7 +48,7 @@ chezmoi apply
 bootstrap.sh     # entry point: detects distro, runs scripts/NN-*.sh in order
 scripts/         # install steps (bash, idempotent) + lib.sh helpers
 packages/        # apt.txt, dnf.txt, flatpak.txt - package names as data
-dotfiles/        # chezmoi source directory (gitconfig, COSMIC settings)
+dotfiles/        # chezmoi source directory (gitconfig, shell aliases, COSMIC settings)
 tests/           # docker-test.sh: run bootstrap in a clean container
 docs/            # setup notes, testing, Fedora Secure Boot, COSMIC
 ```
