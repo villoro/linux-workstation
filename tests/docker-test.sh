@@ -11,12 +11,13 @@ case "${1:-}" in
             PREP='userdel -r ubuntu 2>/dev/null; apt-get update -qq && apt-get install -y -qq sudo curl ca-certificates >/dev/null' ;;
     fedora) IMAGE="${IMAGE:-fedora:43}"
             # sysctl shim: some rpms (megasync) write kernel settings in %post, which containers forbid
+            # shellcheck disable=SC2016  # $(...) must expand inside the container, not here
             PREP='dnf install -y -q sudo curl util-linux procps-ng >/dev/null && printf "#!/bin/sh\nexit 0\n" > "$(command -v sysctl)"' ;;
     *) echo "Usage: $0 <ubuntu|fedora> [--only 10,20,...]" >&2; exit 2 ;;
 esac
 shift
 ARGS=("$@")
-[[ " ${ARGS[*]} " == *" --only "* ]] || ARGS+=(--only 10,20,30,50)
+[[ " ${ARGS[*]} " == *" --only "* ]] || ARGS+=(--only "10,20,30,50")
 
 # Same uid as the repo owner so the (possibly 0700) mount stays readable.
 UID_HOST="$(id -u)"

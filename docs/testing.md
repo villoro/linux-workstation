@@ -21,7 +21,9 @@ like a real machine. Takes several minutes (it really downloads and installs).
 ```bash
 ./bootstrap.sh --dry-run            # lists the steps, changes nothing
 ./bootstrap.sh --only 10,20         # run only some steps
-shellcheck bootstrap.sh scripts/*.sh tests/*.sh   # CI runs this too
+shellcheck $(git ls-files '*.sh')   # CI runs this too (required to merge)
+# no shellcheck installed? use docker:
+docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:stable $(git ls-files '*.sh')
 ```
 
 ## On a real machine
