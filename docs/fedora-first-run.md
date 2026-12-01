@@ -6,8 +6,8 @@ that first run. Anything that fails: record it in `docs/` (symptom, cause, fix, 
 
 ## Before
 
-- Fedora version: `cat /etc/os-release | head -3`. Tested: 43. MEGA publishes RPMs for 43, 44
-  and 45 only; on another version step 50 will fail at MEGA (the other apps still install).
+- Fedora version: `cat /etc/os-release | head -3`. Tested: 43. MEGA RPM URLs were checked for 43, 44
+  and 45 only; on another version the MEGA download may 404 (the other apps still install).
 - COSMIC version: `cosmic-comp --version`. The COSMIC dotfiles were written on Pop!_OS'
   COSMIC (1.x pre-release builds); Fedora's may differ.
 - Secure Boot state: `mokutil --sb-state` (see [secure-boot-fedora.md](secure-boot-fedora.md)).
