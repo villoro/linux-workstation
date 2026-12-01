@@ -1,6 +1,6 @@
 name: Flatpak test
 # Step 40 (flatpak) can't run in the Docker distro tests, so it runs here on a real runner VM.
-# Heavy (several GB), so: only when flatpak-related files change, weekly, or on demand.
+# Heavy (several GB), so: only when flatpak-related files change, or on demand (no schedule).
 on:
   pull_request:
     paths:
@@ -9,8 +9,6 @@ on:
       - scripts/lib.sh
       - bootstrap.sh
       - .github/workflows/flatpak-test.yml
-  schedule:
-    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 concurrency:

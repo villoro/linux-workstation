@@ -12,7 +12,7 @@ IMAGE=fedora:44 tests/docker-test.sh fedora
 Needs docker. CI (`.github/workflows/distro-tests.yml`) runs this for both distros on every PR. The repo is mounted read-only and the run is as a non-root sudo user,
 like a real machine. Takes several minutes (it really downloads and installs).
 
-**Not covered by containers:** step 40 (flatpak; it has its own CI job, `.github/workflows/flatpak-test.yml`, on a runner VM: only on flatpak-related PRs, weekly and on demand), systemd services, the desktop
+**Not covered by containers:** step 40 (flatpak; it has its own CI job, `.github/workflows/flatpak-test.yml`, on a runner VM: only on flatpak-related PRs and on demand), systemd services, the desktop
 (COSMIC), drivers and Secure Boot. The Fedora image shims `sysctl` because some rpms
 (megasync) write kernel settings that containers forbid.
 
