@@ -8,12 +8,16 @@ portable config files and troubleshooting docs.
 | Distro | Package manager | Machine | Tested |
 |---|---|---|---|
 | Pop!_OS 24.04 (COSMIC) | apt + flatpak | main work machine | in a Ubuntu 24.04 container; installed here by hand |
-| Fedora COSMIC | dnf + flatpak | old work laptop (locked BIOS, Secure Boot) | in a Fedora 43 container only, **not yet on the real laptop** |
+| Fedora 45 COSMIC | dnf + flatpak | old work laptop (locked BIOS, Secure Boot) | in a Fedora 43 container, and a full real run on a fresh Fedora 45 install (all steps OK, see [docs/fedora-first-run.md](docs/fedora-first-run.md)) |
 
 The flatpak step (40) and desktop pieces (COSMIC, Secure Boot, drivers) can't be tested in
 containers. See [docs/testing.md](docs/testing.md).
 
 ## Usage
+
+On a fresh Fedora, `git` is not installed yet: `sudo dnf install -y git` first.
+Run everything in a normal terminal (not through an AI agent): sudo asks for your password
+and step 20 asks for your git name and email.
 
 ```bash
 git clone https://github.com/villoro/linux-workstation.git ~/GIT/linux-workstation

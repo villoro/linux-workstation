@@ -60,8 +60,23 @@ no icon), terminal and clock settings.
   avoids Fedora's filtered system remote. Verify `flatpak remotes --user` shows `flathub`.
 - **COSMIC config** on Fedora's COSMIC build: confirm the panel, dock and keyboard apply and
   nothing crashes. If it misbehaves, `chezmoi forget` the offending path and tell me which one.
-- **Tailscale/Docker** need services: `sudo systemctl enable --now docker tailscaled`.
-  (Not done by bootstrap yet.)
+
+## Findings from the first real run (Fedora 45 COSMIC, Dec 2026)
+
+All six steps completed and every package/app checked above was installed.
+
+- **`git` missing on a fresh install**: `git: command not found` on the clone. Fix:
+  `sudo dnf install -y git` first (now in the README).
+- **rpm "keyring lock" errors for Chrome and MEGA**: during install the log shows
+  `error: can't create keyring lock on /usr/lib/sysimage/rpm/.keyring.lock` and
+  `key 1 import failed`. Cause: the packages' `%post` scriptlets try to import their own
+  signing key while dnf holds the rpm lock. Harmless: the transaction completes and the
+  repo keys are imported by dnf from the `.repo` file (Fedora 45).
+- **`codex` / `node` not found right after bootstrap**: they live under nvm; open a new shell.
+- **docker and tailscaled were not enabled**: step 50 now runs
+  `systemctl enable --now docker tailscaled` (skipped in containers).
+- **`!` prefix**: `! cmd` only works inside Claude Code; in a normal terminal bash
+  history expansion swallows it and nothing runs.
 
 ## What to send back if something fails
 

@@ -144,6 +144,17 @@ else
         "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
 fi
 
+# Enable services (skipped in containers, where systemd is not running).
+if [[ -d /run/systemd/system ]]; then
+    for svc in docker tailscaled; do
+        if systemctl list-unit-files "$svc.service" >/dev/null 2>&1 \
+            && ! systemctl is-enabled --quiet "$svc"; then
+            log "Enabling $svc"
+            sudo systemctl enable --now "$svc" || warn "could not enable $svc"
+        fi
+    done
+fi
+
 if (( ${#FAILED[@]} )); then
     die "Failed: ${FAILED[*]} (the rest were installed; fix and re-run)"
 fi
