@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Apps that come from vendor repos or direct downloads: Docker, Brave, Chrome,
-# Sublime Text/Merge, Tailscale, MEGAsync, Tabby. Works on apt and dnf distros.
+# Sublime Text/Merge, Tailscale, MEGAsync, Tabby, Orca. Works on apt and dnf distros.
 # Each app is skipped if its main package is already installed, so re-running
 # is safe. Adding a repo means trusting that vendor's signing key.
 set -euo pipefail
@@ -158,6 +158,28 @@ if have xdg-settings && [[ -e /usr/share/applications/brave-browser.desktop ]] \
     && [[ "$(xdg-settings get default-web-browser 2>/dev/null)" != brave-browser.desktop ]]; then
     log "Setting Brave as default browser"
     xdg-settings set default-web-browser brave-browser.desktop || warn "could not set default browser"
+fi
+
+# Orca (stablyai/orca): installs whatever the latest GitHub release is. It updates itself
+# afterwards, so no version is pinned here. Release assets are named with the version.
+orca_latest_tag() { # prints e.g. v1.4.287
+    fetch -o /dev/null -w '%{url_effective}' -L https://github.com/stablyai/orca/releases/latest | sed 's#.*/##'
+}
+if is_installed orca-ide; then
+    log "orca: already installed"
+else
+    log "orca: resolving latest release"
+    if ORCA_TAG="$(orca_latest_tag)" && [[ $ORCA_TAG == v* ]]; then
+        ORCA_BASE="https://github.com/stablyai/orca/releases/download/$ORCA_TAG"
+        if [[ $PKG_MANAGER == apt ]]; then
+            ORCA_FILE="orca-ide_${ORCA_TAG#v}_amd64.deb"
+        else
+            ORCA_FILE="orca-ide-${ORCA_TAG#v}.x86_64.rpm"
+        fi
+        install_url orca orca-ide "$ORCA_BASE/$ORCA_FILE" "$ORCA_FILE"
+    else
+        warn "orca: could not find the latest release"; FAILED+=(orca)
+    fi
 fi
 
 # Enable services (skipped in containers, where systemd is not running).

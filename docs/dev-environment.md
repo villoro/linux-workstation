@@ -11,7 +11,7 @@ Installed by `scripts/30-dev.sh` (idempotent; each tool is skipped if present).
 | prek | `uv tool install prek` | |
 
 Not scripted:
-- **Orca IDE**: an AppImage that Orca installs and updates itself; install it from the Orca site.
+- **Orca IDE** (stablyai/orca): installed by step 50 from the latest GitHub release (rpm/deb, `orca-ide`, in `/opt/Orca`); it updates itself afterwards.
 - **Docker**: needs the vendor apt/dnf repo; handled in the apps PR.
 
 Bump `NVM_VERSION` / `NODE_VERSION` in the script when upgrading.
