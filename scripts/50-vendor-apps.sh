@@ -155,6 +155,23 @@ no_keyring_launcher() {
 }
 no_keyring_launcher brave-browser.desktop /usr/bin/brave-browser-stable
 
+# Netflix: there is no Linux app, so a launcher opens it as a standalone Brave app window
+# (own taskbar entry, no tabs). Brave ships the Widevine DRM that Netflix needs.
+if [[ -e /usr/share/applications/brave-browser.desktop ]]; then
+    mkdir -p "$HOME/.local/share/applications"
+    cat > "$HOME/.local/share/applications/netflix.desktop" <<'EOF_NETFLIX'
+[Desktop Entry]
+Type=Application
+Name=Netflix
+Comment=Netflix in a Brave app window
+Exec=/usr/bin/brave-browser-stable --password-store=basic --app=https://www.netflix.com/
+Icon=video-television
+Terminal=false
+Categories=AudioVideo;Video;
+StartupWMClass=brave-www.netflix.com__-Default
+EOF_NETFLIX
+fi
+
 # Make Brave the default browser (Fedora ships Firefox as default).
 if have xdg-settings && [[ -e /usr/share/applications/brave-browser.desktop ]] \
     && [[ "$(xdg-settings get default-web-browser 2>/dev/null)" != brave-browser.desktop ]]; then

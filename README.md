@@ -38,7 +38,7 @@ Send that file when something fails.
 | 25 | `scripts/25-shell.sh` | makes `~/.bashrc` load `~/.bashrc.d/` (where the dotfiles put my aliases) |
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt` |
-| 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
+| 50 | `scripts/50-vendor-apps.sh` | Docker, Brave (+ Netflix launcher), Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
 | 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` alias) |
 
 After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the
