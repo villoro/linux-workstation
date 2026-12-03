@@ -144,14 +144,16 @@ else
         "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
 fi
 
-# Brave: don't use the system keyring (passwords live in KeePassXC). A per-user copy of the
-# launcher adds --password-store=basic, otherwise Brave asks to create a keyring on first run.
-BRAVE_DESKTOP=/usr/share/applications/brave-browser.desktop
-if [[ -e $BRAVE_DESKTOP ]]; then
+# Passwords live in KeePassXC, not the system keyring. Chromium/Electron apps ask to create a
+# keyring on first run, so a per-user copy of their launcher adds --password-store=basic.
+# no_keyring_launcher <desktop-file-name> <exec-path-as-written-in-the-system-launcher>
+no_keyring_launcher() {
+    local src="/usr/share/applications/$1"
+    [[ -e $src ]] || return 0
     mkdir -p "$HOME/.local/share/applications"
-    sed 's#^\(Exec=/usr/bin/brave-browser-stable\)#\1 --password-store=basic#' "$BRAVE_DESKTOP" \
-        > "$HOME/.local/share/applications/brave-browser.desktop"
-fi
+    sed "s#^\(Exec=$2\)#\1 --password-store=basic#" "$src" > "$HOME/.local/share/applications/$1"
+}
+no_keyring_launcher brave-browser.desktop /usr/bin/brave-browser-stable
 
 # Make Brave the default browser (Fedora ships Firefox as default).
 if have xdg-settings && [[ -e /usr/share/applications/brave-browser.desktop ]] \
@@ -181,6 +183,8 @@ else
         warn "orca: could not find the latest release"; FAILED+=(orca)
     fi
 fi
+
+no_keyring_launcher orca-ide.desktop /opt/Orca/orca-ide
 
 # Enable services (skipped in containers, where systemd is not running).
 if [[ -d /run/systemd/system ]]; then
