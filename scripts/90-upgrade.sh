@@ -21,4 +21,12 @@ if have flatpak; then
     install_dropbox_tray_icons
 fi
 
+# Docker: show what is using space and let docker ask before pruning (stopped containers,
+# unused networks, dangling images). Interactive only; never deletes without a yes.
+if have docker && [[ -t 0 ]] && docker info >/dev/null 2>&1; then
+    log "Docker disk usage"
+    docker system df
+    docker system prune || true   # prompts [y/N] itself
+fi
+
 log "Upgrade done."
