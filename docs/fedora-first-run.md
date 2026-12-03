@@ -75,6 +75,8 @@ All six steps completed and every package/app checked above was installed.
 - **`codex` / `node` not found right after bootstrap**: they live under nvm; open a new shell.
 - **docker and tailscaled were not enabled**: step 50 now runs
   `systemctl enable --now docker tailscaled` (skipped in containers).
+- **Firefox is the default browser** on Fedora COSMIC: step 50 now runs
+  `xdg-settings set default-web-browser brave-browser.desktop` once Brave is installed.
 - **`!` prefix**: `! cmd` only works inside Claude Code; in a normal terminal bash
   history expansion swallows it and nothing runs.
 

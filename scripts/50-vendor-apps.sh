@@ -144,6 +144,13 @@ else
         "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
 fi
 
+# Make Brave the default browser (Fedora ships Firefox as default).
+if have xdg-settings && [[ -e /usr/share/applications/brave-browser.desktop ]] \
+    && [[ "$(xdg-settings get default-web-browser 2>/dev/null)" != brave-browser.desktop ]]; then
+    log "Setting Brave as default browser"
+    xdg-settings set default-web-browser brave-browser.desktop || warn "could not set default browser"
+fi
+
 # Enable services (skipped in containers, where systemd is not running).
 if [[ -d /run/systemd/system ]]; then
     for svc in docker tailscaled; do
