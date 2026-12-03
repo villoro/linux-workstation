@@ -8,7 +8,7 @@ so nothing that needs a login works until steps 1 and 2 are done.
 |---|---|---|
 | 1 | Dropbox | start the Dropbox flatpak and sign in (browser login); wait for the KeePassXC database to sync |
 | 2 | KeePassXC database | open the synced `.kdbx` from KeePassXC; now you have every other password |
-| 3 | GitHub CLI | `gh auth login` (HTTPS, web browser, authenticate git); needed to push and open PRs |
+| 3 | GitHub CLI | `gh auth login` (HTTPS, web browser), then `gh auth setup-git` so `git push` uses it; needed to push and open PRs |
 | 4 | SSH keys | restore from KeePassXC / backup into `~/.ssh` (`chmod 700 ~/.ssh`, keys `600`) |
 | 5 | Claude Code / codex | run `claude` / `codex` and log in |
 | 6 | MEGA | start the app and sign in |
