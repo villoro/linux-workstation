@@ -15,8 +15,20 @@ case "$PKG_MANAGER" in
 esac
 
 if have flatpak; then
-    flatpak update -y
+    flatpak update --user -y
+    # --user: our apps are all in the per-user Flathub remote (step 40). Plain `flatpak update`
+    # also queries the system "fedora" remote, which can hang for minutes.
+    # Updates leave old runtime versions behind (GBs); remove the ones nothing uses.
+    flatpak uninstall --user --unused -y
     install_dropbox_tray_icons
+fi
+
+# Docker: show what is using space and let docker ask before pruning (stopped containers,
+# unused networks, dangling images). Interactive only; never deletes without a yes.
+if have docker && [[ -t 0 ]] && docker info >/dev/null 2>&1; then
+    log "Docker disk usage"
+    docker system df
+    docker system prune || true   # prompts [y/N] itself
 fi
 
 log "Upgrade done."
