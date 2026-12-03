@@ -144,6 +144,15 @@ else
         "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
 fi
 
+# Brave: don't use the system keyring (passwords live in KeePassXC). A per-user copy of the
+# launcher adds --password-store=basic, otherwise Brave asks to create a keyring on first run.
+BRAVE_DESKTOP=/usr/share/applications/brave-browser.desktop
+if [[ -e $BRAVE_DESKTOP ]]; then
+    mkdir -p "$HOME/.local/share/applications"
+    sed 's#^\(Exec=/usr/bin/brave-browser-stable\)#\1 --password-store=basic#' "$BRAVE_DESKTOP" \
+        > "$HOME/.local/share/applications/brave-browser.desktop"
+fi
+
 # Make Brave the default browser (Fedora ships Firefox as default).
 if have xdg-settings && [[ -e /usr/share/applications/brave-browser.desktop ]] \
     && [[ "$(xdg-settings get default-web-browser 2>/dev/null)" != brave-browser.desktop ]]; then
