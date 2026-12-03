@@ -51,6 +51,9 @@ install_dropbox_tray_icons() {
     loc="$(flatpak info --user --show-location com.dropbox.Client 2>/dev/null)" || return 0
     src="$(compgen -G "$loc/files/extra/.dropbox-dist/*/images/hicolor" | tail -n1)" || return 0
     [[ -d "$src" ]] || return 0
-    mkdir -p "$HOME/.local/share/icons"
+    mkdir -p "$HOME/.local/share/icons" "$HOME/.local/share/pixmaps"
     cp -ru "$src" "$HOME/.local/share/icons/"
+    # Also flat, where the COSMIC panel looks up icons by bare name (verified on Fedora 45).
+    cp -u "$src"/16x16/status/*.png "$HOME/.local/share/icons/"
+    cp -u "$src"/16x16/status/*.png "$HOME/.local/share/pixmaps/"
 }
