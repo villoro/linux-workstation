@@ -19,7 +19,7 @@ that first run. Anything that fails: record it in `docs/` (symptom, cause, fix, 
 git clone https://github.com/villoro/linux-workstation.git ~/GIT/linux-workstation
 cd ~/GIT/linux-workstation
 ./bootstrap.sh --dry-run          # see the steps
-./bootstrap.sh 2>&1 | tee ~/bootstrap.log
+./bootstrap.sh                    # logs to logs/bootstrap-<timestamp>.log (gitignored)
 ```
 
 Needs a terminal: step 20 asks for your git name and email. Then open a **new shell**
@@ -82,5 +82,5 @@ All six steps completed and every package/app checked above was installed.
 
 ## What to send back if something fails
 
-`~/bootstrap.log`, `cat /etc/os-release`, `cosmic-comp --version`, `mokutil --sb-state`, and
+`logs/latest.log`, `cat /etc/os-release`, `cosmic-comp --version`, `mokutil --sb-state`, and
 the exact failing command.

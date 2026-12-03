@@ -28,6 +28,8 @@ cd ~/GIT/linux-workstation
 ```
 
 Re-running is safe: each step skips what is already installed.
+Every run is logged to `logs/bootstrap-<timestamp>.log` (gitignored; `logs/latest.log` is the newest).
+Send that file when something fails.
 
 | Step | Script | Does |
 |---|---|---|
@@ -36,7 +38,7 @@ Re-running is safe: each step skips what is already installed.
 | 25 | `scripts/25-shell.sh` | makes `~/.bashrc` load `~/.bashrc.d/` (where the dotfiles put my aliases) |
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt` |
-| 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby |
+| 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
 
 After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the
 [manual steps](docs/manual-setup.md) (logins, keys):
