@@ -6,7 +6,7 @@ so nothing that needs a login works until steps 1 and 2 are done.
 
 | # | What | How |
 |---|---|---|
-| 1 | Dropbox | start the Dropbox flatpak and sign in (browser login); wait for the KeePassXC database to sync |
+| 1 | Dropbox | start the Dropbox flatpak and sign in (browser login); wait for the KeePassXC database to sync. It starts at login after `chezmoi apply` (`~/.config/autostart/com.dropbox.Client.desktop`) |
 | 2 | KeePassXC database | open the synced `.kdbx` from KeePassXC; now you have every other password |
 | 3 | GitHub CLI | `gh auth login` (SSH, web browser): it also generates `~/.ssh/id_ed25519` and uploads it to GitHub, so git over SSH works right away. If you chose HTTPS instead, run `gh auth setup-git` so `git push` works |
 | 4 | Old SSH keys | only if you need them for other hosts (servers): restore from KeePassXC / backup into `~/.ssh` (`chmod 700 ~/.ssh`, keys `600`). Not needed for GitHub |

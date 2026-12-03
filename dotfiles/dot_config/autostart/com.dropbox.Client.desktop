@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dropbox
+Comment=Start Dropbox (flatpak) at login
+Exec=flatpak run com.dropbox.Client
+Icon=com.dropbox.Client
+Terminal=false
+X-GNOME-Autostart-Delay=10
