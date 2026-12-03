@@ -83,6 +83,10 @@ All six steps completed and every package/app checked above was installed.
   `~/.local/share/applications/brave-browser.desktop` that launches Brave with
   `--password-store=basic` (no keyring). If the prompt already appeared: cancel it and
   restart Brave.
+- **Orca asks to "Choose password for new keyring"** (twice) on first launch: same cause as
+  Brave (Electron/Chromium use the system keyring for their encryption key). Step 50 now writes
+  a per-user `~/.local/share/applications/orca-ide.desktop` with `--password-store=basic`
+  (shared `no_keyring_launcher` helper). Cancel the prompts, quit Orca, start it from the launcher.
 - **`!` prefix**: `! cmd` only works inside Claude Code; in a normal terminal bash
   history expansion swallows it and nothing runs.
 
