@@ -15,9 +15,11 @@ case "$PKG_MANAGER" in
 esac
 
 if have flatpak; then
-    flatpak update -y
+    flatpak update --user -y
+    # --user: our apps are all in the per-user Flathub remote (step 40). Plain `flatpak update`
+    # also queries the system "fedora" remote, which can hang for minutes.
     # Updates leave old runtime versions behind (GBs); remove the ones nothing uses.
-    flatpak uninstall --unused -y
+    flatpak uninstall --user --unused -y
     install_dropbox_tray_icons
 fi
 
