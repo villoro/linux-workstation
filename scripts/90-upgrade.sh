@@ -16,6 +16,8 @@ esac
 
 if have flatpak; then
     flatpak update -y
+    # Updates leave old runtime versions behind (GBs); remove the ones nothing uses.
+    flatpak uninstall --unused -y
     install_dropbox_tray_icons
 fi
 
