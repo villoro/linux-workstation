@@ -77,6 +77,12 @@ All six steps completed and every package/app checked above was installed.
   `systemctl enable --now docker tailscaled` (skipped in containers).
 - **Firefox is the default browser** on Fedora COSMIC: step 50 now runs
   `xdg-settings set default-web-browser brave-browser.desktop` once Brave is installed.
+- **Brave asks to "Choose password for new keyring"** on first run: that is the system
+  keyring (`gnome-keyring`, pulled in by the Tabby rpm) holding Brave's local encryption key.
+  Passwords live in KeePassXC only, so step 50 writes a per-user
+  `~/.local/share/applications/brave-browser.desktop` that launches Brave with
+  `--password-store=basic` (no keyring). If the prompt already appeared: cancel it and
+  restart Brave.
 - **`!` prefix**: `! cmd` only works inside Claude Code; in a normal terminal bash
   history expansion swallows it and nothing runs.
 
