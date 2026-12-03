@@ -83,6 +83,10 @@ All six steps completed and every package/app checked above was installed.
   `~/.local/share/applications/brave-browser.desktop` that launches Brave with
   `--password-store=basic` (no keyring). If the prompt already appeared: cancel it and
   restart Brave.
+- **Broken Dropbox tray icon** (COSMIC panel, Fedora 45): the Dropbox flatpak sets the tray
+  icon theme path to `/app/extra/...`, which only exists inside the sandbox, so the panel
+  can't find `dropboxstatus-*`. Fix: copy its `hicolor` icons to `~/.local/share/icons`
+  (`install_dropbox_tray_icons` in `scripts/lib.sh`, run by steps 40 and 90); restart Dropbox.
 - **`!` prefix**: `! cmd` only works inside Claude Code; in a normal terminal bash
   history expansion swallows it and nothing runs.
 

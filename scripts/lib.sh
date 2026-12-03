@@ -42,3 +42,15 @@ run_remote_script() {
     rm -f "$tmp"
     return $rc
 }
+
+# The Dropbox flatpak tells the panel to load its tray icons from a path inside the sandbox
+# (/app/extra/...), which the host panel can't read, so the tray shows a broken icon. Copy
+# them into the user icon theme. Idempotent; re-run after Dropbox updates (its path changes).
+install_dropbox_tray_icons() {
+    local loc src
+    loc="$(flatpak info --user --show-location com.dropbox.Client 2>/dev/null)" || return 0
+    src="$(compgen -G "$loc/files/extra/.dropbox-dist/*/images/hicolor" | tail -n1)" || return 0
+    [[ -d "$src" ]] || return 0
+    mkdir -p "$HOME/.local/share/icons"
+    cp -ru "$src" "$HOME/.local/share/icons/"
+}

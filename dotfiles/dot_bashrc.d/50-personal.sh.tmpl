@@ -9,11 +9,7 @@ alias cls="clear"
 alias upatch="uvx bump-my-version bump patch && uv sync"
 alias uminor="uvx bump-my-version bump minor && uv sync"
 alias umajor="uvx bump-my-version bump major && uv sync"
-{{ if eq .chezmoi.osRelease.id "fedora" -}}
-alias up="sudo dnf upgrade -y && sudo dnf autoremove -y && flatpak update -y"
-{{- else -}}
-alias up="sudo apt update && sudo apt autoremove -y && sudo apt upgrade -y && flatpak upgrade"
-{{- end }}
+alias up="~/GIT/linux-workstation/scripts/90-upgrade.sh"
 
 # `claude --yolo` / `codex --yolo`: skip permission prompts (use with care).
 claude() {
