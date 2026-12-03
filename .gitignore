@@ -8,6 +8,9 @@ id_*
 *.gpg
 secrets/
 
+# Bootstrap logs (bootstrap.sh writes them here)
+logs/
+
 # Machine-local overrides
 *.local
 local/

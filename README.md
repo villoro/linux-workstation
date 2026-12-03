@@ -28,6 +28,8 @@ cd ~/GIT/linux-workstation
 ```
 
 Re-running is safe: each step skips what is already installed.
+Every run is logged to `logs/bootstrap-<timestamp>.log` (gitignored; `logs/latest.log` is the newest).
+Send that file when something fails.
 
 | Step | Script | Does |
 |---|---|---|
