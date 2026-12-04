@@ -54,6 +54,10 @@ install_dropbox_tray_icons() {
     mkdir -p "$HOME/.local/share/icons" "$HOME/.local/share/pixmaps"
     cp -ru "$src" "$HOME/.local/share/icons/"
     # Also flat, where the COSMIC panel looks up icons by bare name (verified on Fedora 45).
-    cp -u "$src"/16x16/status/*.png "$HOME/.local/share/icons/"
-    cp -u "$src"/16x16/status/*.png "$HOME/.local/share/pixmaps/"
+    local png
+    for png in "$src"/16x16/status/*.png; do
+        [[ -e $png ]] || continue   # no match: the glob stays literal; don't fail callers running under set -e
+        cp -u "$png" "$HOME/.local/share/icons/"
+        cp -u "$png" "$HOME/.local/share/pixmaps/"
+    done
 }
