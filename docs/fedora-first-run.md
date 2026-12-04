@@ -32,7 +32,7 @@ the others; it is listed at the end.
 |---|---|
 | 10 | `git --version && gh --version && btop --version && 7z i | head -3` |
 | 20 | `chezmoi --version && cat ~/.config/chezmoi/chezmoi.toml` |
-| 25 | `type up claude codex cdg` after `chezmoi apply` (aliases come from the dotfiles) |
+| 25 | `type up claude codex cdg` after `chezmoi apply` (aliases and functions come from the dotfiles) |
 | 30 | `uv --version && node --version && claude --version && codex --version && prek --version` |
 | 40 | `flatpak list --user --app` shows Slack, Obsidian, Spotify, Dropbox, VLC |
 | 50 | `rpm -q docker-ce brave-browser google-chrome-stable sublime-text sublime-merge tailscale megasync tabby-terminal` |
