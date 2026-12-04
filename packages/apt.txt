@@ -1,4 +1,5 @@
 # Base CLI packages for Debian/Ubuntu/Pop!_OS. One per line; # for comments.
+# "a|b" = alternatives (package renamed between releases): first installable one wins.
 # Things that ship with Pop!_OS by default (rsync, openvpn, ...) are omitted.
 git
 gh
@@ -7,8 +8,8 @@ wget
 jq
 tree
 unzip
-p7zip-full
-p7zip-rar
+7zip
+7zip-rar|p7zip-rar   # renamed in 26.04; first name that exists is used
 htop
 btop
 keychain

@@ -16,7 +16,11 @@ log "Installing ${#pkgs[@]} packages with $PKG_MANAGER"
 case "$PKG_MANAGER" in
     apt)
         sudo apt-get update
-        sudo apt-get install -y "${pkgs[@]}"
+        resolved=()
+        for entry in "${pkgs[@]}"; do
+            resolved+=("$(resolve_apt_alternative "$entry")")
+        done
+        sudo apt-get install -y "${resolved[@]}"
         ;;
     dnf)
         sudo dnf install -y "${pkgs[@]}"
