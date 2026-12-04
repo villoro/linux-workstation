@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Run bootstrap.sh in a clean container to test a distro without a spare machine.
 # Usage: tests/docker-test.sh <ubuntu|fedora> [--only 10,20,...]
-# Default steps (10,20,25,30,50) skip 40 (flatpak) and 90 (upgrade): it needs user namespaces/network installs that
-# containers don't give. Needs docker. The repo is mounted read-only.
+# Default steps (10,20,25,30,50) skip 40 (flatpak: needs user namespaces and big installs that
+# containers don't give; it has its own CI job on a runner VM) and 90 (upgrade: a full system
+# upgrade is slow and pointless in a fresh container). Needs docker. The repo is mounted read-only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

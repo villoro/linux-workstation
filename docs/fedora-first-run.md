@@ -51,16 +51,6 @@ Expect on the first apply: keyboard layout `es` / variant `cat` (override
 laptop's keyboard differs), panel/dock layout, pinned apps (apps not installed yet show
 no icon), terminal and clock settings.
 
-## Known risks (not yet verified on real Fedora)
-
-- **MEGA** (step 50): its rpm runs `sysctl` in a scriptlet; in the container that was shimmed.
-  If the install reports a failed transaction, check `rpm -q megasync` before assuming the
-  package is missing.
-- **Flatpak** (step 40): uses a per-user Flathub remote (`flatpak remote-add --user`), which
-  avoids Fedora's filtered system remote. Verify `flatpak remotes --user` shows `flathub`.
-- **COSMIC config** on Fedora's COSMIC build: confirm the panel, dock and keyboard apply and
-  nothing crashes. If it misbehaves, `chezmoi forget` the offending path and tell me which one.
-
 ## Findings from the first real run (Fedora 45 COSMIC, Dec 2026)
 
 All six steps completed and every package/app checked above was installed.
