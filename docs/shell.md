@@ -6,7 +6,10 @@ and are applied by chezmoi to `~/.bashrc.d/50-personal.sh`.
 - `scripts/25-shell.sh` makes sure `~/.bashrc` loads `~/.bashrc.d/*.sh`. Fedora's default
   `.bashrc` already does; Ubuntu/Pop!_OS's does not, so one guarded block is appended
   (only if `.bashrc` doesn't already mention `bashrc.d`). Nothing else in `.bashrc` is touched.
-- `up` is templated: apt + flatpak on Debian/Ubuntu/Pop!_OS, dnf + flatpak on Fedora.
+- `up` is a shell function that runs this repo's `scripts/90-upgrade.sh` (system packages incl.
+  vendor repos, flatpaks, cleanup, optional Docker prune). It is a function, not an alias, so a
+  clone path with spaces works, and the path comes from chezmoi's source dir, so the repo can
+  live anywhere.
 - `claude --yolo` / `codex --yolo` skip permission prompts. Intentional; use with care.
 
 **Not managed:** lines that installers add to `~/.bashrc` themselves (nvm, `~/.local/bin/env`,

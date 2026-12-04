@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Upgrade everything: system packages (incl. the vendor repos added by step 50) and flatpaks.
-# Last step of bootstrap, and also what the `up` alias runs. Not part of the container tests
+# Last step of bootstrap, and also what the `up` shell command runs. Not part of the container tests
 # (tests/docker-test.sh lists its steps explicitly): a full upgrade there is slow and pointless.
 set -euo pipefail
 
