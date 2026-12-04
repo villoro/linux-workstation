@@ -39,7 +39,7 @@ Send that file when something fails.
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt` |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
-| 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` alias) |
+| 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` shell command) |
 
 After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the
 [manual steps](docs/manual-setup.md) (logins, keys):

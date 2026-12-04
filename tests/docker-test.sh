@@ -31,6 +31,6 @@ docker run --rm -v "$ROOT:/repo:ro" -e CHEZMOI_NAME="Test User" -e CHEZMOI_EMAIL
         echo '==> Verifying dotfiles apply and the shell loads them'
         su tester -c 'export PATH=\$HOME/.local/bin:\$PATH
             chezmoi apply --force
-            bash -ic \"type -t up claude codex && alias cdg && alias up\"'
+            bash -ic \"type -t up claude codex && alias cdg && type up | grep -q /repo/scripts/90-upgrade.sh\"'
     fi
 "
