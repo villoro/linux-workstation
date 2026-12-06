@@ -1,0 +1,5 @@
+# NVIDIA driver for Pascal GPUs (GTX 10xx) on Pop!_OS / Ubuntu, used by scripts/15-gpu.sh.
+# 580 is the last branch that supports Pascal. 590+ (and the system76-driver-nvidia
+# metapackage, which prefers 595) do NOT, so apt would leave the card on nouveau.
+# The "-open" variant never supported Pascal either. See docs/nvidia-pascal.md.
+nvidia-driver-580
