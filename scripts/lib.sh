@@ -27,6 +27,22 @@ read_list() {
     sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"
 }
 
+# resolve_apt_alternative <entry>: an entry may list alternatives as "new-name|old-name" (for
+# packages renamed between releases). Print the first one apt can install; if none can, print
+# the first name so apt reports the error.
+resolve_apt_alternative() {
+    local entry="$1" name
+    local -a names
+    IFS='|' read -ra names <<< "$entry"
+    for name in "${names[@]}"; do
+        if apt-cache policy "$name" 2>/dev/null | grep -q 'Candidate: [^(]'; then
+            printf '%s\n' "$name"
+            return 0
+        fi
+    done
+    printf '%s\n' "${names[0]}"
+}
+
 # curl with retries, for flaky networks (CI runners, vendor mirrors).
 fetch() { curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors "$@"; }
 
