@@ -16,7 +16,7 @@ A curated subset of `~/.config/cosmic` is managed by chezmoi
 | `CosmicTheme.Light`, `.Light.Builder` | custom "Vtheme 2" (blue accent `#0067C0`), active in light mode |
 | `CosmicIdle` | suspend timing |
 | `CosmicFiles` | view options, sidebar favorites (templated with your home dir; includes `/mnt/tnas`, the NAS shares from [nas.md](nas.md)) |
-| `CosmicAppList` | pinned apps, only ones this repo installs |
+| `CosmicAppList` | dock pins, **seeded once** (`create_`): see below |
 
 ## Per-machine values
 
@@ -36,7 +36,7 @@ Keyboard layout defaults to `es` / variant `cat`. Override in
 - **Notifications**: contains transient state (`do_not_disturb`).
 - **Portal**: remembers the last screenshot rectangle (screen-specific).
 - **Browser profile / PWA pins** in the app list: IDs like `brave-...-Profile_2` only exist
-  on one machine.
+  on one machine. Pin them by hand; the seeded file never removes them.
 - Wallpaper: not captured (paths are machine-specific).
 
 ## Why a repo and not a MEGA-synced `~/.config/cosmic`
@@ -46,10 +46,20 @@ files, the schema is versioned (`v1`/`v2` directories already coexist) and Pop's
 and Fedora's may be different versions, and some values are per-machine. A reviewed subset
 applied on demand avoids all of that. Use MEGA for data (e.g. the KeePassXC database).
 
+## Dock pins (`CosmicAppList`)
+
+- **Symptom:** `chezmoi apply` replaced the dock with the repo list: lost PWA/Orca pins, and
+  flatpak ids (`com.spotify.Client`) pinned on a machine with the native Spotify (broken icon).
+- **Cause:** COSMIC rewrites `favorites` on every pin/unpin/reorder, so it is live state, and
+  the right desktop id depends on how the app was installed (native vs flatpak).
+- **Fix:** `create_favorites.tmpl` is written only if the file doesn't exist (a fresh machine)
+  and never overwritten. The template lists alternative ids per app and pins the first whose
+  `.desktop` file exists (`/usr/share`, flatpak exports, `~/.local/share`), so nothing missing
+  is pinned. Run `chezmoi apply` *after* steps 40/50 so the apps exist.
+- To re-seed from the repo: delete `~/.config/cosmic/com.system76.CosmicAppList/v1/favorites`
+  and `chezmoi apply`. To add an app to the seed, add a row to the template.
+
 ## Notes
 
 - Applying while COSMIC is running changes the live desktop immediately.
-- Pinned app IDs assume the bootstrap's install methods: Spotify and Obsidian are
-  **flatpaks** (`com.spotify.Client`, `md.obsidian.Obsidian`). On a machine that still has
-  the native `.deb` versions their icons will be missing until step 40 has run.
 - Not yet tested on Fedora's COSMIC; check `cosmic-comp --version` on both before relying on it.
