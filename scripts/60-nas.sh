@@ -2,8 +2,8 @@
 # Mount the NAS SMB shares listed in packages/nas.txt (the Linux equivalent of a Windows
 # mapped drive) at /mnt/<host>/<share>, through /etc/fstab with systemd automount: nothing is
 # mounted until first access, and boot never waits on the network or Tailscale.
-# Credentials, if the shares need them, are never in the repo: put them by hand in
-# /etc/samba/credentials-<host> (see docs/nas.md). Without that file the shares mount as guest.
+# Credentials are never in the repo: the first run asks for the NAS login and stores it in
+# /etc/samba/credentials-<host> (root only, mode 600). Empty answer = mount as guest.
 # Idempotent: rewrites only its own marked block in /etc/fstab. See docs/nas.md.
 set -euo pipefail
 
@@ -17,7 +17,26 @@ END="# <<< linux-workstation nas <<<"
 
 have mount.cifs || die "cifs-utils is missing: run step 10 first (./bootstrap.sh --only 10)"
 
+# Ask for the NAS login once per host (only in a terminal, only if the file is missing).
+# The password is read silently and goes through a private temp file, never argv or history.
+ensure_credentials() {
+    local host="$1" creds="/etc/samba/credentials-$1" user pass t
+    sudo test -e "$creds" && return 0
+    [[ -t 0 ]] || return 0
+    read -rp "NAS login for $host (user, empty = mount as guest): " user
+    [[ -n "$user" ]] || return 0
+    read -rsp "Password for $user@$host: " pass; echo
+    t="$(mktemp)"
+    printf 'username=%s\npassword=%s\n' "$user" "$pass" > "$t"
+    sudo mkdir -p /etc/samba
+    sudo install -m 600 -o root -g root "$t" "$creds"
+    rm -f "$t"
+}
+
 uid="$(id -u)"; gid="$(id -g)"
+while read -r host _; do
+    [[ -n "$host" ]] && ensure_credentials "$host"
+done < <(read_list "$ROOT/packages/nas.txt" | sort -u)
 block=""
 mounts=()
 while read -r host share; do

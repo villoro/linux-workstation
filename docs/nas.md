@@ -16,19 +16,18 @@ up (manual step 7). Its SMB shares are the Linux equivalent of Windows mapped dr
 
 ## Credentials
 
-Never in the repo. If the shares need a login, create the file by hand (values in KeePassXC),
-then re-run step 60 so fstab switches from guest to the credentials file:
+Never in the repo. Just run the step in a terminal:
 
 ```bash
-sudo install -m 600 /dev/null /etc/samba/credentials-tnas
-sudo tee /etc/samba/credentials-tnas >/dev/null <<'EOT'
-username=YOUR_NAS_USER
-password=YOUR_NAS_PASSWORD
-EOT
-./bootstrap.sh --only 60
+./bootstrap.sh --only 10,60
 ```
 
-Without that file the shares are mounted as `guest`.
+It asks for the NAS user and password once (password hidden, not saved in shell history) and
+stores them in `/etc/samba/credentials-tnas`, root-only (mode 600). Press Enter at the user
+prompt to mount as guest instead. Keep the password in KeePassXC, and use a dedicated NAS
+account limited to these shares.
+
+To change the login later: `sudo rm /etc/samba/credentials-tnas` and re-run step 60.
 
 ## Add or change a share
 
@@ -38,7 +37,7 @@ Edit `packages/nas.txt`, then `./bootstrap.sh --only 60`.
 
 - `ls /mnt/tnas/public` hangs or fails: `tailscale status` (is `tnas` online?), then
   `journalctl -u mnt-tnas-public.mount -b`.
-- `mount error(13) Permission denied`: wrong/missing credentials file, or the share is not
-  guest-accessible.
+- `mount error(13) Permission denied`: wrong login (see Credentials to redo it), or the share
+  is not guest-accessible.
 - Not tested in containers (needs fstab, systemd and a real NAS); step 60 is not in the
   default docker-test steps.
