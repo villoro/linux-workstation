@@ -58,22 +58,3 @@ run_remote_script() {
     rm -f "$tmp"
     return $rc
 }
-
-# The Dropbox flatpak tells the panel to load its tray icons from a path inside the sandbox
-# (/app/extra/...), which the host panel can't read, so the tray shows a broken icon. Copy
-# them into the user icon theme. Idempotent; re-run after Dropbox updates (its path changes).
-install_dropbox_tray_icons() {
-    local loc src
-    loc="$(flatpak info --user --show-location com.dropbox.Client 2>/dev/null)" || return 0
-    src="$(compgen -G "$loc/files/extra/.dropbox-dist/*/images/hicolor" | tail -n1)" || return 0
-    [[ -d "$src" ]] || return 0
-    mkdir -p "$HOME/.local/share/icons" "$HOME/.local/share/pixmaps"
-    cp -ru "$src" "$HOME/.local/share/icons/"
-    # Also flat, where the COSMIC panel looks up icons by bare name (verified on Fedora 45).
-    local png
-    for png in "$src"/16x16/status/*.png; do
-        [[ -e $png ]] || continue   # no match: the glob stays literal; don't fail callers running under set -e
-        cp -u "$png" "$HOME/.local/share/icons/"
-        cp -u "$png" "$HOME/.local/share/pixmaps/"
-    done
-}

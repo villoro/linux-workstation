@@ -34,7 +34,7 @@ the others; it is listed at the end.
 | 20 | `chezmoi --version && cat ~/.config/chezmoi/chezmoi.toml` |
 | 25 | `type up claude codex cdg` after `chezmoi apply` (aliases and functions come from the dotfiles) |
 | 30 | `uv --version && node --version && claude --version && codex --version && prek --version` |
-| 40 | `flatpak list --user --app` shows Slack, Obsidian, Spotify, Dropbox, VLC |
+| 40 | `flatpak list --user --app` shows Slack, Obsidian, Spotify, VLC |
 | 50 | `rpm -q docker-ce brave-browser google-chrome-stable sublime-text sublime-merge tailscale megasync tabby-terminal` |
 
 Docker without sudo: `sudo usermod -aG docker $USER`, log out and in, `docker run --rm hello-world`.
@@ -73,11 +73,6 @@ All six steps completed and every package/app checked above was installed.
   `~/.local/share/applications/brave-browser.desktop` that launches Brave with
   `--password-store=basic` (no keyring). If the prompt already appeared: cancel it and
   restart Brave.
-- **Broken Dropbox tray icon** (COSMIC panel, Fedora 45): the Dropbox flatpak sets the tray
-  icon theme path to `/app/extra/...`, which only exists inside the sandbox, so the panel
-  can't find `dropboxstatus-*`. Fix: copy its `hicolor` icons to `~/.local/share/icons`
-  (`install_dropbox_tray_icons` in `scripts/lib.sh`, run by steps 40 and 90); restart Dropbox.
-
 - **Orca asks to "Choose password for new keyring"** (twice) on first launch: same cause as
   Brave (Electron/Chromium use the system keyring for their encryption key). Step 50 now writes
   a per-user `~/.local/share/applications/orca-ide.desktop` with `--password-store=basic`

@@ -31,5 +31,3 @@ for app in "${apps[@]}"; do
         flatpak install --user --noninteractive flathub "$app"
     fi
 done
-
-install_dropbox_tray_icons

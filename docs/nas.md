@@ -1,7 +1,7 @@
 # NAS shares (tnas)
 
 The NAS is reached over Tailscale as `tnas` (MagicDNS), so it only works while Tailscale is
-up (manual step 7). Its SMB shares are the Linux equivalent of Windows mapped drives:
+up (manual step 6). Its SMB shares are the Linux equivalent of Windows mapped drives:
 `\\tnas\public` becomes `/mnt/tnas/public`, `\\tnas\public2` becomes `/mnt/tnas/public2`.
 
 ## How it works

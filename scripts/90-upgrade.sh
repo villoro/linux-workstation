@@ -20,7 +20,6 @@ if have flatpak; then
     # also queries the system "fedora" remote, which can hang for minutes.
     # Updates leave old runtime versions behind (GBs); remove the ones nothing uses.
     flatpak uninstall --user --unused -y
-    install_dropbox_tray_icons
 fi
 
 # Docker: show what is using space and let docker ask before pruning (stopped containers,
