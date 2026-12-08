@@ -1,0 +1,15 @@
+# Video MIME types opened with VLC by default. Used by scripts/40-flatpak.sh.
+video/mp4
+video/x-matroska
+video/x-ms-wmv
+video/x-ms-asf
+video/x-msvideo
+video/avi
+video/quicktime
+video/webm
+video/mpeg
+video/mp2t
+video/x-m4v
+video/3gpp
+video/ogg
+video/x-flv

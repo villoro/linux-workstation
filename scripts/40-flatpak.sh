@@ -31,3 +31,12 @@ for app in "${apps[@]}"; do
         flatpak install --user --noninteractive flathub "$app"
     fi
 done
+
+# VLC as the default video player (mp4, mkv, wmv, ...). Rewrites only these MIME types in
+# ~/.config/mimeapps.list, so it is safe to re-run and leaves other defaults alone.
+if have xdg-mime && flatpak info --user org.videolan.VLC >/dev/null 2>&1; then
+    while read -r mime; do
+        xdg-mime default org.videolan.VLC.desktop "$mime"
+    done < <(read_list "$ROOT/packages/video-mimes.txt")
+    log "VLC: set as default for video types"
+fi
