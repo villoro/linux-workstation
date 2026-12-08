@@ -14,6 +14,10 @@ up (manual step 7). Its SMB shares are the Linux equivalent of Windows mapped dr
 - Files appear owned by your user (`uid`/`gid` mount options), mode 664/775.
 - `cifs-utils` comes from `packages/apt.txt` / `dnf.txt` (step 10). Same on Pop!_OS and Fedora.
 
+`/mnt/tnas` is pinned in the COSMIC Files sidebar by the chezmoi favorites
+(`dotfiles/dot_config/cosmic/com.system76.CosmicFiles/v1/favorites.tmpl`): run `chezmoi apply`.
+Opening it lists the shares, which mount on first click.
+
 ## Credentials
 
 Never in the repo. Just run the step in a terminal:
