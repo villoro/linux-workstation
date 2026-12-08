@@ -11,6 +11,8 @@ alias uminor="uvx bump-my-version bump minor && uv sync"
 alias umajor="uvx bump-my-version bump major && uv sync"
 # `up` runs this repo's upgrade script. A function, not an alias, so paths with spaces work;
 # the path comes from chezmoi's source dir, so any clone location works.
+# An older hand-written `alias up=...` in ~/.bashrc would make this definition a syntax error.
+unalias up 2>/dev/null || true
 up() { {{ printf "%s/scripts/90-upgrade.sh" (dir .chezmoi.sourceDir) | squote }} "$@"; }
 
 # `claude --yolo` / `codex --yolo`: skip permission prompts (use with care).
