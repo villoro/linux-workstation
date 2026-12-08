@@ -15,8 +15,11 @@ and are applied by chezmoi to `~/.bashrc.d/50-personal.sh`.
 **Not managed:** lines that installers add to `~/.bashrc` themselves (nvm, `~/.local/bin/env`,
 the Orca shim). Their installers add them again on a new machine.
 
-**On an existing machine:** your current `.bashrc` already defines these aliases. After
-`chezmoi apply` they are defined twice (harmless). You can delete the old copies from `.bashrc`.
+**On an existing machine:** your current `.bashrc` may already define these aliases (including
+an old `alias up="sudo apt update ..."`). The managed file loads after them (step 25 appends
+the loader at the end), redefines them identically, and runs `unalias up` first, because an
+alias and a function of the same name is a syntax error. So it is safe; you can still delete
+the old copies from `.bashrc`.
 
 `tests/docker-test.sh` applies the dotfiles and checks that a fresh interactive shell
 has `up`, `claude`, `codex` and `cdg` on both distros.
