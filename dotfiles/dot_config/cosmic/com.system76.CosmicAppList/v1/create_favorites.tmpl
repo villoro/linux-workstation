@@ -1,0 +1,28 @@
+{{- /* Dock pins, seeded once (create_): COSMIC rewrites this file whenever you pin/unpin/reorder,
+       so chezmoi must never overwrite it afterwards. Each row is a list of alternative desktop
+       IDs (native/flatpak variants); the first one installed on this machine is pinned, so
+       nothing missing ends up as a broken icon. Browser web-app pins (chrome-*, brave-*-Profile_*)
+       are per-machine: pin those by hand. See docs/cosmic.md. */ -}}
+{{- $dirs := list "/usr/share/applications" "/var/lib/flatpak/exports/share/applications" (joinPath .chezmoi.homeDir ".local/share/flatpak/exports/share/applications") (joinPath .chezmoi.homeDir ".local/share/applications") -}}
+{{- $apps := list
+    (list "brave-browser" "com.brave.Browser")
+    (list "org.keepassxc.KeePassXC")
+    (list "com.spotify.Client" "spotify" "Spotify")
+    (list "com.system76.CosmicFiles")
+    (list "md.obsidian.Obsidian" "obsidian")
+    (list "tabby")
+    (list "orca")
+    (list "sublime_text")
+    (list "sublime_merge")
+-}}
+[
+{{- range $alts := $apps }}
+{{- $found := "" }}
+{{- range $id := $alts }}{{ range $dir := $dirs }}
+{{- if and (not $found) (stat (printf "%s/%s.desktop" $dir $id)) }}{{ $found = $id }}{{ end }}
+{{- end }}{{ end }}
+{{- if $found }}
+    "{{ $found }}",
+{{- end }}
+{{- end }}
+]
