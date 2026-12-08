@@ -2,5 +2,4 @@
 com.slack.Slack
 md.obsidian.Obsidian
 com.spotify.Client
-com.dropbox.Client
 org.videolan.VLC
