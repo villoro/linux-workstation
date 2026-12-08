@@ -34,9 +34,10 @@ ensure_credentials() {
 }
 
 uid="$(id -u)"; gid="$(id -g)"
-while read -r host _; do
-    [[ -n "$host" ]] && ensure_credentials "$host"
-done < <(read_list "$ROOT/packages/nas.txt" | sort -u)
+# Hosts go into an array first: a `while read` loop would take over stdin and the prompts
+# (and the `-t 0` terminal check) would not see the keyboard.
+mapfile -t hosts < <(read_list "$ROOT/packages/nas.txt" | awk '{print $1}' | sort -u)
+for host in "${hosts[@]}"; do ensure_credentials "$host"; done
 block=""
 mounts=()
 while read -r host share; do
