@@ -1,0 +1,4 @@
+# SMB shares to mount, one per line: <host> <share>. Used by scripts/60-nas.sh.
+# Host is the Tailscale MagicDNS name. Each share is mounted at /mnt/<host>/<share>.
+tnas public
+tnas public2

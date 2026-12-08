@@ -16,3 +16,4 @@ keychain
 build-essential
 keepassxc
 solaar
+cifs-utils

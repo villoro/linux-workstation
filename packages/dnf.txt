@@ -15,3 +15,4 @@ keychain
 @development-tools
 keepassxc
 solaar
+cifs-utils
