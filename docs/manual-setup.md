@@ -14,6 +14,7 @@ so nothing that needs a login works until steps 1 and 2 are done.
 | 6 | MEGA | start the app and sign in |
 | 7 | Tailscale | `sudo tailscale up` |
 | 8 | Docker without sudo | `sudo usermod -aG docker $USER`, then log out and in |
+| 9 | NAS login | `./bootstrap.sh --only 60` asks for the NAS user/password once (see [nas.md](nas.md)) |
 | - | Git author | asked by `chezmoi init` (stored in `~/.config/chezmoi/chezmoi.toml`) |
 
 Dotfiles are not applied automatically: run `chezmoi diff`, then `chezmoi apply`.

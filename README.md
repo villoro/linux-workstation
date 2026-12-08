@@ -40,6 +40,7 @@ Send that file when something fails.
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt` |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
+| 60 | `scripts/60-nas.sh` | NAS SMB shares from `packages/nas.txt` mounted at `/mnt/tnas/<share>` (fstab automount, over Tailscale) |
 | 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` shell command) |
 
 After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the
@@ -55,7 +56,7 @@ chezmoi apply
 ```
 bootstrap.sh     # entry point: detects distro, runs scripts/NN-*.sh in order
 scripts/         # install steps (bash, idempotent) + lib.sh helpers
-packages/        # apt.txt, dnf.txt, flatpak.txt - package names as data
+packages/        # apt.txt, dnf.txt, flatpak.txt, nas.txt - package names and NAS shares as data
 dotfiles/        # chezmoi source directory (gitconfig, shell aliases, COSMIC settings)
 tests/           # docker-test.sh: run bootstrap in a clean container
 docs/            # setup notes, testing, Fedora Secure Boot, COSMIC
@@ -66,7 +67,7 @@ docs/            # setup notes, testing, Fedora Secure Boot, COSMIC
 - [docs/README.md](docs/README.md): index
 - [docs/testing.md](docs/testing.md): container tests, linting
 - [docs/dev-environment.md](docs/dev-environment.md), [docs/cosmic.md](docs/cosmic.md),
-  [docs/manual-setup.md](docs/manual-setup.md),
+  [docs/manual-setup.md](docs/manual-setup.md), [docs/nas.md](docs/nas.md),
   [docs/secure-boot-fedora.md](docs/secure-boot-fedora.md)
 
 ## Principles
