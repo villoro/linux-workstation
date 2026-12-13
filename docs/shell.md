@@ -11,6 +11,10 @@ and are applied by chezmoi to `~/.bashrc.d/50-personal.sh`.
   clone path with spaces works, and the path comes from chezmoi's source dir, so the repo can
   live anywhere.
 - `claude --yolo` / `codex --yolo` skip permission prompts. Intentional; use with care.
+- Git (`dotfiles/dot_gitconfig.tmpl`): `fetch` and `pull` prune remote branches and tags deleted
+  on GitHub. `git gone` also deletes local branches whose remote branch is gone. It uses `-D`,
+  since squash merges don't look merged to git, so a branch deleted on GitHub without merging
+  loses its local commits too. Branches that were never pushed are kept.
 
 **Not managed:** lines that installers add to `~/.bashrc` themselves (nvm, `~/.local/bin/env`,
 the Orca shim). Their installers add them again on a new machine.
