@@ -41,6 +41,7 @@ Send that file when something fails.
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt`; VLC set as default video player |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
 | 60 | `scripts/60-nas.sh` | NAS SMB shares from `packages/nas.txt` mounted at `/mnt/tnas/<share>` (fstab automount, over Tailscale) |
+| 70 | `scripts/70-repos.sh` | clones vtasks and villoro.com (list in `packages/repos.txt`) into `~/GIT` |
 | 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` shell command) |
 
 After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the
@@ -56,7 +57,7 @@ chezmoi apply
 ```
 bootstrap.sh     # entry point: detects distro, runs scripts/NN-*.sh in order
 scripts/         # install steps (bash, idempotent) + lib.sh helpers
-packages/        # apt.txt, dnf.txt, flatpak.txt, nas.txt - package names and NAS shares as data
+packages/        # apt.txt, dnf.txt, flatpak.txt, nas.txt, repos.txt - package names, NAS shares and repos as data
 dotfiles/        # chezmoi source directory (gitconfig, shell aliases, COSMIC settings)
 tests/           # docker-test.sh: run bootstrap in a clean container
 docs/            # setup notes, testing, Fedora Secure Boot, COSMIC
