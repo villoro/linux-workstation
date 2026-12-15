@@ -1,7 +1,8 @@
 {{- /* Dock pins, seeded once (create_): COSMIC rewrites this file whenever you pin/unpin/reorder,
        so chezmoi must never overwrite it afterwards. Each row is a list of alternative desktop
        IDs (native/flatpak variants); the first one installed on this machine is pinned, so
-       nothing missing ends up as a broken icon. Browser web-app pins (chrome-*, brave-*-Profile_*)
+       nothing missing ends up as a broken icon. "obsidian" is also found via its launcher in this repo
+       (applied after this file, since .local sorts after .config). Browser web-app pins (chrome-*, brave-*-Profile_*)
        are per-machine: pin those by hand. See docs/cosmic.md. */ -}}
 {{- $dirs := list "/usr/share/applications" "/var/lib/flatpak/exports/share/applications" (joinPath .chezmoi.homeDir ".local/share/flatpak/exports/share/applications") (joinPath .chezmoi.homeDir ".local/share/applications") -}}
 {{- $apps := list
@@ -9,7 +10,7 @@
     (list "org.keepassxc.KeePassXC")
     (list "com.spotify.Client" "spotify" "Spotify")
     (list "com.system76.CosmicFiles")
-    (list "md.obsidian.Obsidian" "obsidian")
+    (list "obsidian" "md.obsidian.Obsidian")
     (list "tabby")
     (list "orca-ide")
     (list "sublime_text")
@@ -19,7 +20,7 @@
 {{- range $alts := $apps }}
 {{- $found := "" }}
 {{- range $id := $alts }}{{ range $dir := $dirs }}
-{{- if and (not $found) (stat (printf "%s/%s.desktop" $dir $id)) }}{{ $found = $id }}{{ end }}
+{{- if and (not $found) (or (stat (printf "%s/%s.desktop" $dir $id)) (and (eq $id "obsidian") (stat (joinPath $.chezmoi.sourceDir "private_dot_local/share/applications/obsidian.desktop.tmpl")))) }}{{ $found = $id }}{{ end }}
 {{- end }}{{ end }}
 {{- if $found }}
     "{{ $found }}",

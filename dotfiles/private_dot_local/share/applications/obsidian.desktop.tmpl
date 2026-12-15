@@ -1,0 +1,16 @@
+{{- /* Obsidian launcher with my custom icon (~/.local/share/icons/obsidian.png).
+       Native install (/opt/Obsidian) or flatpak (md.obsidian.Obsidian), whichever the machine has. */ -}}
+[Desktop Entry]
+Name=Obsidian
+{{ if stat "/opt/Obsidian/obsidian" -}}
+Exec=/opt/Obsidian/obsidian %U
+{{- else -}}
+Exec=flatpak run md.obsidian.Obsidian %U
+{{- end }}
+Terminal=false
+Type=Application
+Icon={{ .chezmoi.homeDir }}/.local/share/icons/obsidian.png
+StartupWMClass=obsidian
+Comment=Obsidian
+MimeType=x-scheme-handler/obsidian;
+Categories=Office;
