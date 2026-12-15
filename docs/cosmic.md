@@ -63,3 +63,12 @@ applied on demand avoids all of that. Use MEGA for data (e.g. the KeePassXC data
 
 - Applying while COSMIC is running changes the live desktop immediately.
 - Not yet tested on Fedora's COSMIC; check `cosmic-comp --version` on both before relying on it.
+
+## Obsidian custom icon
+
+- `dotfiles/private_dot_local/share/` ships my own Obsidian icon and a user launcher
+  (`obsidian.desktop.tmpl`). The template uses `/opt/Obsidian/obsidian` if present, else
+  `flatpak run md.obsidian.Obsidian`. The dock seed pins `obsidian` first so the custom icon wins
+  over the flatpak's own launcher.
+- Flatpak machines: the flatpak window class is `obsidian`, which the launcher matches. Not tested
+  on a flatpak-only machine yet.
