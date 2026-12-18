@@ -39,9 +39,10 @@ Send that file when something fails.
 | 25 | `scripts/25-shell.sh` | makes `~/.bashrc` load `~/.bashrc.d/` (where the dotfiles put my aliases) |
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
 | 35 | `scripts/35-agents.sh` | clones my private agent config (`vagents-config`) and links it into Claude Code and Codex; skipped until GitHub login works |
+| 36 | `scripts/36-secrets.sh` | sops + age into `~/.local/bin` (no sudo) and your age key; **save the key in KeePass** |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt`; VLC set as default video player |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Tabby, Orca |
-| 60 | `scripts/60-nas.sh` | NAS SMB shares from `packages/nas.txt` mounted at `/mnt/tnas/<share>` (fstab automount, over Tailscale) |
+| 60 | `scripts/60-nas.sh` | NAS SMB shares from `packages/nas.txt` mounted at `/mnt/vnas/<share>` (fstab automount, over Tailscale); login read from the vnas repo's encrypted secrets |
 | 70 | `scripts/70-repos.sh` | clones vtasks and villoro.com (list in `packages/repos.txt`) into `~/GIT` |
 | 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` shell command) |
 
