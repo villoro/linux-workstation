@@ -20,9 +20,9 @@ The NAS itself is set up by the [vnas](https://github.com/villoro/vnas) repo (Sa
 - Files appear owned by your user (`uid`/`gid` mount options), mode 664/775.
 - `cifs-utils` comes from `packages/apt.txt` / `dnf.txt` (step 10). Same on Pop!_OS and Fedora.
 
-`/mnt/vnas` is pinned in the COSMIC Files sidebar by the chezmoi favorites
+`/mnt/vnas/nas_media` and `/mnt/vnas/nas_ssd` are pinned in the COSMIC Files sidebar by the chezmoi favorites
 (`dotfiles/private_dot_config/cosmic/com.system76.CosmicFiles/v1/favorites.tmpl`): run `chezmoi apply`.
-Opening it lists the shares, which mount on first click.
+Clicking one mounts it on first access (automount).
 
 ## Credentials
 
