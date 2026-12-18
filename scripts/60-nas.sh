@@ -2,8 +2,10 @@
 # Mount the NAS SMB shares listed in packages/nas.txt (the Linux equivalent of a Windows
 # mapped drive) at /mnt/<host>/<share>, through /etc/fstab with systemd automount: nothing is
 # mounted until first access, and boot never waits on the network or Tailscale.
-# Credentials are never in the repo: the first run asks for the NAS login and stores it in
-# /etc/samba/credentials-<host> (root only, mode 600). Empty answer = mount as guest.
+# Credentials are never in this repo. For host vnas they are read from the encrypted secrets of the vnas repo
+# (~/GIT/vnas/secrets/samba.sops.env, decrypted with sops and your age key, see step 36) and stored in
+# /etc/samba/credentials-<host> (root only, mode 600). For other hosts, or if that fails, the first run asks
+# for the NAS login. Empty answer = mount as guest.
 # Idempotent: rewrites only its own marked block in /etc/fstab. See docs/nas.md.
 set -euo pipefail
 
@@ -16,12 +18,30 @@ BEGIN="# >>> linux-workstation nas >>>"
 END="# <<< linux-workstation nas <<<"
 
 have mount.cifs || die "cifs-utils is missing: run step 10 first (./bootstrap.sh --only 10)"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Fills <creds> from the vnas repo's encrypted secrets. Fails (returns 1) if they are not available yet.
+VNAS_SECRETS="$HOME/GIT/vnas/secrets/samba.sops.env"
+creds_from_sops() {
+    local creds="$1" t
+    [[ -f "$VNAS_SECRETS" ]] && have sops || return 1
+    t="$(mktemp)"
+    # shellcheck disable=SC2016  # the variables are meant to be expanded by sops exec-env, not here
+    if ! sops exec-env "$VNAS_SECRETS" 'printf "username=%s\npassword=%s\n" "$SMB_USER" "$SMB_PASSWORD"' > "$t" 2>/dev/null \
+        || ! grep -q '^password=.' "$t"; then
+        rm -f "$t"; return 1
+    fi
+    sudo mkdir -p /etc/samba
+    sudo install -m 600 -o root -g root "$t" "$creds"
+    rm -f "$t"
+}
 
 # Ask for the NAS login once per host (only in a terminal, only if the file is missing).
 # The password is read silently and goes through a private temp file, never argv or history.
 ensure_credentials() {
     local host="$1" creds="/etc/samba/credentials-$1" user pass t
     sudo test -e "$creds" && return 0
+    if [[ "$1" == vnas ]] && creds_from_sops "$creds"; then log "nas: login for $1 read from the vnas secrets"; return 0; fi
     [[ -t 0 ]] || return 0
     read -rp "NAS login for $host (user, empty = mount as guest): " user
     [[ -n "$user" ]] || return 0
