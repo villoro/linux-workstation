@@ -1,4 +1,4 @@
-# Repos cloned into ~/GIT by scripts/60-repos.sh: <owner>/<name> on GitHub.
+# Repos cloned into ~/GIT by scripts/70-repos.sh: <owner>/<name> on GitHub.
 villoro/vtasks
 villoro/villoro.com
 villoro/vnas

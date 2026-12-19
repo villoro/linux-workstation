@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Clones my other repos (packages/repos.txt) into ~/GIT. Existing clones are left untouched.
-# Uses HTTPS so it works before GitHub login; a private repo that can't be cloned is a
-# warning, not a failure (log in with `gh auth login`, then re-run this step).
+# Tries HTTPS first (works for public repos before any GitHub login), then SSH (private repos,
+# once your SSH key is on GitHub). Never prompts. A repo that can't be cloned either way is a
+# warning, not a failure (log in with `gh auth login` or add your SSH key, then re-run this step).
 set -euo pipefail
 
 ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
@@ -21,7 +22,13 @@ while read -r repo; do
         warn "$repo: $dest exists but is not a git repo, skipping"
     else
         log "$repo: cloning into $dest"
-        GIT_TERMINAL_PROMPT=0 git clone "https://github.com/$repo.git" "$dest" \
-            || warn "$repo: clone failed (private? run 'gh auth login' and re-run step 70)"
+        if GIT_TERMINAL_PROMPT=0 git clone -q "https://github.com/$repo.git" "$dest" 2>/dev/null; then
+            :
+        elif GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
+            git clone -q "git@github.com:$repo.git" "$dest"; then
+            log "$repo: cloned over SSH"
+        else
+            warn "$repo: clone failed over HTTPS and SSH (private? run 'gh auth login' or add your SSH key, then re-run step 70)"
+        fi
     fi
 done < <(read_list "$ROOT/packages/repos.txt")
