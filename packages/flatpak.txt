@@ -3,3 +3,4 @@ com.slack.Slack
 md.obsidian.Obsidian
 com.spotify.Client
 org.videolan.VLC
+tv.plex.PlexDesktop
