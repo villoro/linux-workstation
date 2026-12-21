@@ -12,4 +12,5 @@ Troubleshooting notes and decisions. One file per topic; for each problem record
 - [manual-setup.md](manual-setup.md): steps to do by hand after bootstrap
 - [secure-boot-fedora.md](secure-boot-fedora.md): Fedora laptop with locked BIOS/Secure Boot
 - [nas.md](nas.md): NAS shares (`vnas`) mounted under `/mnt/vnas` via fstab automount
+- [nas-files-lag.md](nas-files-lag.md): OPEN PROBLEM: COSMIC Files lags whenever a NAS share is mounted; what was measured, tried and what to try next
 - [nvidia-pascal.md](nvidia-pascal.md): GTX 1070 desktop: nouveau gives blank Brave/Orca/Tabby; use driver 580
