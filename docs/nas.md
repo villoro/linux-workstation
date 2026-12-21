@@ -56,3 +56,19 @@ Edit `packages/nas.txt`, then `./bootstrap.sh --only 60`.
   on the NAS (re-decrypt: remove the credentials file and re-run step 60).
 - Not tested in containers (needs fstab, systemd and a real NAS); step 60 is not in the
   default docker-test steps.
+
+## Slow folders on the NAS
+
+**Symptom.** Opening a NAS folder in COSMIC Files hangs for seconds, especially folders with videos or large photos.
+
+**Cause.** COSMIC Files builds thumbnails by reading each file, and it does that on network mounts too. Over SMB (and
+worse over Wi-Fi) that means reading chunks of every video in the folder just to draw an icon. COSMIC has no switch for
+"no thumbnails on network folders" (checked in cosmic-files 1.12).
+
+**Fix.** `dotfiles/private_dot_config/cosmic/com.system76.CosmicFiles/v1/thumb_cfg` sets `max_size_mb: 10`: files bigger
+than 10 MB (videos, large RAW or phone photos) get a generic icon instead of a thumbnail, and `max_mem_mb: 500` caps the
+memory used. It applies to local folders too, so very large local photos lose their thumbnail as well. Raise the number
+if that bothers you. `chezmoi apply`; COSMIC reloads it live.
+
+If the NAS is still slow after that, measure the link first (`ping -c 10 <router>`): a Wi-Fi hop with high latency makes
+every SMB request slow no matter what. Cable, or a clean 5 GHz channel, is the fix.
