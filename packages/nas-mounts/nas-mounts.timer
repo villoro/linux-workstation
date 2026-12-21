@@ -1,0 +1,9 @@
+[Unit]
+Description=Retry mounting the NAS shares
+
+[Timer]
+OnBootSec=20
+OnUnitActiveSec=60
+
+[Install]
+WantedBy=timers.target

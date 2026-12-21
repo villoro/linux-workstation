@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Mount the NAS SMB shares listed in packages/nas.txt (the Linux equivalent of a Windows
-# mapped drive) at /mnt/<host>/<share>, through /etc/fstab with systemd automount: nothing is
-# mounted until first access, and boot never waits on the network or Tailscale.
+# mapped drive) at /mnt/<host>/<share>, through /etc/fstab entries that are NOT mounted at boot (noauto) and NOT
+# automounts: a small systemd timer (nas-mounts, see packages/nas-mounts/) mounts them once the NAS answers on port
+# 445 and retries every minute.
+# Why not x-systemd.automount: file managers stat the mount point (sidebar pins, polling), and on an automount that
+# blocks the whole app until the SMB mount succeeds or times out. A plain local folder (not mounted yet) or a mounted
+# share both answer at once. See docs/nas.md.
 # Credentials are never in this repo. For host vnas they are read from the encrypted secrets of the vnas repo
 # (~/GIT/vnas/secrets/samba.sops.env, decrypted with sops and your age key, see step 36) and stored in
 # /etc/samba/credentials-<host> (root only, mode 600). For other hosts, or if that fails, the first run asks
@@ -66,7 +70,9 @@ while read -r host share; do
     creds="/etc/samba/credentials-$host"
     if sudo test -r "$creds"; then auth="credentials=$creds"; else auth="guest"; warn "no $creds: $host/$share mounts as guest"; fi
     opts="$auth,uid=$uid,gid=$gid,file_mode=0664,dir_mode=0775,_netdev,noauto,nofail"
-    opts+=",x-systemd.automount,x-systemd.idle-timeout=300,x-systemd.mount-timeout=15"
+    # Tailscale must be up first; actimeo=30 caches file attributes for 30 s (default 1 s) so a file manager that
+    # polls the share does not hit the network every second over a slow link.
+    opts+=",x-systemd.requires=tailscaled.service,x-systemd.mount-timeout=15,actimeo=30"
     block+="//$host/$share $point cifs $opts 0 0"$'\n'
     mounts+=("$point")
 done < <(read_list "$ROOT/packages/nas.txt")
@@ -88,10 +94,16 @@ else
     sudo install -m 644 -o root -g root "$tmp" "$FSTAB"
     if have systemctl && [[ -d /run/systemd/system ]]; then sudo systemctl daemon-reload; fi
 fi
-# Start the automount units now (no-op if already active) so no reboot is needed.
 if have systemctl && [[ -d /run/systemd/system ]]; then
-    for point in "${mounts[@]}"; do
-        sudo systemctl start "$(systemd-escape -p --suffix=automount "$point")" || warn "could not start automount for $point"
-    done
+    # Old layout: automount units. Stop them so nothing keeps polling a lazy mount.
+    for point in "${mounts[@]}"; do sudo systemctl stop "$(systemd-escape -p --suffix=automount "$point")" 2>/dev/null || true; done
+    sudo systemctl daemon-reload
+    # The mounter: a oneshot service run by a timer (packages/nas-mounts/).
+    sudo install -m 755 -o root -g root "$ROOT/packages/nas-mounts/nas-mounts" /usr/local/sbin/nas-mounts
+    sudo install -m 644 -o root -g root "$ROOT/packages/nas-mounts/nas-mounts.service" /etc/systemd/system/nas-mounts.service
+    sudo install -m 644 -o root -g root "$ROOT/packages/nas-mounts/nas-mounts.timer" /etc/systemd/system/nas-mounts.timer
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now nas-mounts.timer
+    sudo systemctl start nas-mounts.service || warn "the NAS is not reachable now: the timer mounts the shares when it is"
 fi
-log "nas: shares at ${mounts[*]} (mount on first access)"
+log "nas: shares at ${mounts[*]} (mounted when the NAS answers, retried every minute)"

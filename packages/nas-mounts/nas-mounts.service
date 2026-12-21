@@ -1,0 +1,7 @@
+[Unit]
+Description=Mount the NAS shares when the NAS is reachable
+After=network-online.target tailscaled.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nas-mounts

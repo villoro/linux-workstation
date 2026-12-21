@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Mounts the NAS shares of the linux-workstation block in /etc/fstab (written by scripts/60-nas.sh), but only those
+# that are not mounted yet and only when the NAS answers on port 445. Run by nas-mounts.timer every minute.
+# A missing Tailscale or Wi-Fi therefore costs one 3 s connection test, not a blocked mount attempt.
+set -u
+while read -r what where fstype _; do
+    [[ "$fstype" == cifs ]] || continue
+    mountpoint -q "$where" && continue
+    host="${what#//}"; host="${host%%/*}"
+    timeout 3 bash -c "exec 3<>/dev/tcp/$host/445" 2>/dev/null || continue
+    timeout 30 mount "$where" || echo "nas-mounts: could not mount $where" >&2
+done < <(sed -n '/^# >>> linux-workstation nas >>>$/,/^# <<< linux-workstation nas <<<$/p' /etc/fstab | grep -v '^#')
+exit 0
