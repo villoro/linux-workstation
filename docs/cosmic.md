@@ -15,7 +15,7 @@ A curated subset of `~/.config/cosmic` is managed by chezmoi
 | `CosmicTheme.Mode` | light/dark mode |
 | `CosmicTheme.Light`, `.Light.Builder` | custom "Vtheme 2" (blue accent `#0067C0`), active in light mode |
 | `CosmicIdle` | suspend timing |
-| `CosmicFiles` | view options, thumbnail limit (see [nas.md](nas.md#slow-folders-on-the-nas)), sidebar favorites (templated with your home dir; includes `/mnt/vnas/nas_media` and `/mnt/vnas/nas_ssd`, the NAS shares from [nas.md](nas.md)) |
+| `CosmicFiles` | view options, thumbnail limit (see [nas.md](nas.md#slow-folders-on-the-nas)), sidebar favorites (templated with your home dir; deliberately **not** the NAS shares, see [nas.md](nas.md#slow-folders-on-the-nas)) |
 | `CosmicAppList` | dock pins, **seeded once** (`create_`): see below |
 
 ## Per-machine values
