@@ -48,15 +48,14 @@ applied on demand avoids all of that. Use MEGA for data (e.g. the KeePassXC data
 
 ## Account picture
 
-On Pop!_OS and Fedora COSMIC, bootstrap step 70 restores the account picture
-after GitHub access and the existing [age key](nas.md#credentials) are restored.
-It decrypts the picture from the private `vnas` repo and sets it through
-AccountsService. This is part of the same step that fetches the NAS configuration.
+On Pop!_OS and Fedora COSMIC, bootstrap step 70 sets the account picture
+through AccountsService after cloning the private `vnas` repo. If GitHub
+access is set up later, the usual rerun of step 70 also restores the picture.
 
-To change the default picture for future setups, replace
-`secrets/workstation-account-picture.jpg.age` in the private `vnas` repo with
-an age-encrypted copy of the new JPEG using the workstation age recipient.
-AccountsService accepts an image of up to 1 MiB.
+To update the picture, replace `workstation/account-picture.jpg` in the
+private `vnas` repo. On machines with an existing checkout, pull the updated
+`vnas` branch before rerunning step 70. AccountsService accepts an image of
+up to 1 MiB.
 
 ## Dock pins (`CosmicAppList`)
 

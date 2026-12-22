@@ -33,8 +33,8 @@ while read -r repo; do
     fi
 done < <(read_list "$ROOT/packages/repos.txt")
 
-# vnas already supplies the workstation's encrypted settings after GitHub login.
-if [[ -d "$GIT_DIR_BASE/vnas/.git" ]]; then
-    "$ROOT/scripts/apply-account-picture.sh" "$GIT_DIR_BASE/vnas" ||
+picture="$GIT_DIR_BASE/vnas/workstation/account-picture.jpg"
+if [[ -f $picture ]]; then
+    "$ROOT/scripts/apply-account-picture.sh" "$picture" ||
         warn "Could not restore the account picture"
 fi
