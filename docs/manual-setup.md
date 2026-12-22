@@ -17,6 +17,8 @@ so nothing that needs a login works until steps 1 and 2 are done.
 | 9 | NAS shares | `./bootstrap.sh --only 36,70` then `./bootstrap.sh --only 10,60`: the NAS login is read from the vnas repo's encrypted secrets, nothing to type (see [nas.md](nas.md)) |
 | - | Git author | asked by `chezmoi init` (stored in `~/.config/chezmoi/chezmoi.toml`) |
 
+To restore your desktop profile photo, follow the [account picture steps](cosmic.md#account-picture).
+
 Dotfiles are not applied automatically: run `chezmoi diff`, then `chezmoi apply`.
 
 Until step 3 is done, nothing can be pushed from the new machine. Commits made before then

@@ -46,6 +46,17 @@ files, the schema is versioned (`v1`/`v2` directories already coexist) and Pop's
 and Fedora's may be different versions, and some values are per-machine. A reviewed subset
 applied on demand avoids all of that. Use MEGA for data (e.g. the KeePassXC database).
 
+## Account picture
+
+On Pop!_OS and Fedora COSMIC, copy the photo from your private sync or backup to
+the new PC. Open **Settings → System & Accounts → Users**, select your account,
+then click the current picture and choose the JPG or PNG.
+
+COSMIC saves a copy through AccountsService, so the file you picked can be moved
+afterward. If the old picture is still visible, reopen Settings or check the
+sign-in screen next time you log out. Keep the photo in your private storage for
+future machines.
+
 ## Dock pins (`CosmicAppList`)
 
 - **Symptom:** `chezmoi apply` replaced the dock with the repo list: lost PWA/Orca pins, and
