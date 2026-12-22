@@ -35,6 +35,7 @@ Send that file when something fails.
 |---|---|---|
 | 10 | `scripts/10-packages.sh` | base CLI tools from `packages/apt.txt` / `dnf.txt` |
 | 15 | `scripts/15-gpu.sh` | GPU driver chosen from the hardware (NVIDIA Pascal/GTX 10xx on apt; no-op elsewhere) |
+| 16 | `scripts/16-boot-menu.sh` | Windows + Pop!_OS machines: boot menu for 30 s, then Windows (no-op without Windows or systemd-boot) |
 | 20 | `scripts/20-chezmoi.sh` | installs chezmoi, points it at `dotfiles/` (does **not** apply) |
 | 25 | `scripts/25-shell.sh` | makes `~/.bashrc` load `~/.bashrc.d/` (where the dotfiles put my aliases) |
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
