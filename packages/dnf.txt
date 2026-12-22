@@ -16,3 +16,6 @@ keychain
 keepassxc
 solaar
 cifs-utils
+# dual boot menu (step 16)
+efibootmgr
+os-prober
