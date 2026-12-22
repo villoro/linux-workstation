@@ -18,6 +18,6 @@ Per-distro differences: use `{{ if eq .chezmoi.osRelease.id "fedora" }}` in temp
 ## Directory permissions
 
 chezmoi sets managed directories to `0777 & ~umask` (775 with the default umask 002), so
-`~/.config` (normally 700) and Sublime/Tabby's dirs would be loosened on `chezmoi apply`.
-Those source dirs carry the `private_` prefix (`private_dot_config`, `private_sublime-text`,
-`private_tabby`, ...) to keep them at 700. Keep that prefix if you rename or add such dirs.
+`~/.config` (normally 700) and Sublime Text's directory would be loosened on `chezmoi apply`.
+Those source dirs carry the `private_` prefix (`private_dot_config`, `private_sublime-text`)
+to keep them at 700. Keep that prefix if you rename or add such dirs.
