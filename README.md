@@ -43,7 +43,7 @@ Send that file when something fails.
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt`; VLC set as default video player |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Orca |
 | 60 | `scripts/60-nas.sh` | NAS SMB shares from `packages/nas.txt` mounted at `/mnt/vnas/<share>` (fstab automount, over Tailscale); login read from the vnas repo's encrypted secrets |
-| 70 | `scripts/70-repos.sh` | clones my repos (list in `packages/repos.txt`) into `~/GIT`: HTTPS first, SSH for private ones |
+| 70 | `scripts/70-repos.sh` | clones my repos (list in `packages/repos.txt`) into `~/GIT`: HTTPS first, SSH for private ones. Restores the desktop account picture from `vnas` when available |
 | 90 | `scripts/90-upgrade.sh` | upgrades system packages and flatpaks (same as the `up` shell command) |
 
 After bootstrap, apply the dotfiles (git config, shell aliases, COSMIC settings) yourself, and do the

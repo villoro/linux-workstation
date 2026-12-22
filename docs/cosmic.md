@@ -46,6 +46,17 @@ files, the schema is versioned (`v1`/`v2` directories already coexist) and Pop's
 and Fedora's may be different versions, and some values are per-machine. A reviewed subset
 applied on demand avoids all of that. Use MEGA for data (e.g. the KeePassXC database).
 
+## Account picture
+
+On Pop!_OS and Fedora COSMIC, bootstrap step 70 sets the account picture
+through AccountsService after cloning the private `vnas` repo. If GitHub
+access is set up later, the usual rerun of step 70 also restores the picture.
+
+To update the picture, replace `workstation/account-picture.jpg` in the
+private `vnas` repo. On machines with an existing checkout, pull the updated
+`vnas` branch before rerunning step 70. AccountsService accepts an image of
+up to 1 MiB.
+
 ## Dock pins (`CosmicAppList`)
 
 - **Symptom:** `chezmoi apply` replaced the dock with the repo list: lost PWA/Orca pins, and

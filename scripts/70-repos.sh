@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clones my other repos (packages/repos.txt) into ~/GIT. Existing clones are left untouched.
+# Clones my other repos (packages/repos.txt) into ~/GIT. Existing working trees are left untouched.
 # Tries HTTPS first (works for public repos before any GitHub login), then SSH (private repos,
 # once your SSH key is on GitHub). Never prompts. A repo that can't be cloned either way is a
 # warning, not a failure (log in with `gh auth login` or add your SSH key, then re-run this step).
@@ -32,3 +32,9 @@ while read -r repo; do
         fi
     fi
 done < <(read_list "$ROOT/packages/repos.txt")
+
+picture="$GIT_DIR_BASE/vnas/workstation/account-picture.jpg"
+if [[ -f $picture ]]; then
+    "$ROOT/scripts/apply-account-picture.sh" "$picture" ||
+        warn "Could not restore the account picture"
+fi
