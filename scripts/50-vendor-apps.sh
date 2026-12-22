@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Apps that come from vendor repos or direct downloads: Docker, Brave, Chrome,
-# Sublime Text/Merge, Tailscale, MEGAsync, Tabby, Orca. Works on apt and dnf distros.
+# Sublime Text/Merge, Tailscale, MEGAsync, Orca. Works on apt and dnf distros.
 # Each app is skipped if its main package is already installed, so re-running
 # is safe. Adding a repo means trusting that vendor's signing key.
 set -euo pipefail
@@ -12,7 +12,6 @@ ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # shellcheck disable=SC1091
 . /etc/os-release
 
-TABBY_VERSION="1.0.238"
 # Ubuntu codename for apt repos (Pop!_OS sets UBUNTU_CODENAME).
 CODENAME="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
 KEYRINGS=/etc/apt/keyrings
@@ -135,13 +134,9 @@ if [[ $PKG_MANAGER == apt ]]; then
     # MEGA's installed package also adds its own apt repo for updates.
     install_url megasync megasync \
         "https://mega.nz/linux/repo/xUbuntu_${VERSION_ID}/amd64/megasync-xUbuntu_${VERSION_ID}_amd64.deb" megasync.deb
-    install_url tabby tabby-terminal \
-        "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.deb" tabby.deb
 else
     install_url megasync megasync \
         "https://mega.nz/linux/repo/Fedora_${VERSION_ID}/x86_64/megasync-Fedora_${VERSION_ID}.x86_64.rpm" megasync.rpm
-    install_url tabby tabby-terminal \
-        "https://github.com/Eugeny/tabby/releases/download/v${TABBY_VERSION}/tabby-${TABBY_VERSION}-linux-x64.rpm" tabby.rpm
 fi
 
 # Passwords live in KeePassXC, not the system keyring. Chromium/Electron apps ask to create a

@@ -35,7 +35,7 @@ the others; it is listed at the end.
 | 25 | `type up claude codex cdg` after `chezmoi apply` (aliases and functions come from the dotfiles) |
 | 30 | `uv --version && node --version && claude --version && codex --version && prek --version` |
 | 40 | `flatpak list --user --app` shows Slack, Obsidian, Spotify, VLC, Plex |
-| 50 | `rpm -q docker-ce brave-browser google-chrome-stable sublime-text sublime-merge tailscale megasync tabby-terminal` |
+| 50 | `rpm -q docker-ce brave-browser google-chrome-stable sublime-text sublime-merge tailscale megasync` |
 
 Docker without sudo: `sudo usermod -aG docker $USER`, log out and in, `docker run --rm hello-world`.
 
@@ -68,7 +68,7 @@ All six steps completed and every package/app checked above was installed.
 - **Firefox is the default browser** on Fedora COSMIC: step 50 now runs
   `xdg-settings set default-web-browser brave-browser.desktop` once Brave is installed.
 - **Brave asks to "Choose password for new keyring"** on first run: that is the system
-  keyring (`gnome-keyring`, pulled in by the Tabby rpm) holding Brave's local encryption key.
+  keyring (`gnome-keyring`) holding Brave's local encryption key.
   Passwords live in KeePassXC only, so step 50 writes a per-user
   `~/.local/share/applications/brave-browser.desktop` that launches Brave with
   `--password-store=basic` (no keyring). If the prompt already appeared: cancel it and
