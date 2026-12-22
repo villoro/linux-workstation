@@ -48,14 +48,15 @@ applied on demand avoids all of that. Use MEGA for data (e.g. the KeePassXC data
 
 ## Account picture
 
-On Pop!_OS and Fedora COSMIC, copy the photo from your private sync or backup to
-the new PC. Open **Settings → System & Accounts → Users**, select your account,
-then click the current picture and choose the JPG or PNG.
+On Pop!_OS and Fedora COSMIC, bootstrap step 70 restores the account picture
+after GitHub access and the existing [age key](nas.md#credentials) are restored.
+It decrypts the picture from the private `vnas` repo and sets it through
+AccountsService. This is part of the same step that fetches the NAS configuration.
 
-COSMIC saves a copy through AccountsService, so the file you picked can be moved
-afterward. If the old picture is still visible, reopen Settings or check the
-sign-in screen next time you log out. Keep the photo in your private storage for
-future machines.
+To change the default picture for future setups, replace
+`secrets/workstation-account-picture.jpg.age` in the private `vnas` repo with
+an age-encrypted copy of the new JPEG using the workstation age recipient.
+AccountsService accepts an image of up to 1 MiB.
 
 ## Dock pins (`CosmicAppList`)
 
