@@ -72,3 +72,6 @@ Rejected on purpose: a system-wide Wi-Fi power-saving setting in this repo (the 
 
 NAS mounts are disabled by hand (fstab lines commented out with `# DISABLED TEST:`), no NAS pins in the sidebar, Wi-Fi
 power saving at its default. Re-running step 60 from `main` brings the automount lines back.
+
+Update 2026-12-23: the `nas_ssd` pin is back (SSD share). `nas_media` stays unpinned so the sidebar does not wake the
+HDD. The polling measured above still applies to `nas_ssd`.
