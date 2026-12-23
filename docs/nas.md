@@ -20,7 +20,8 @@ The NAS itself is set up by the [vnas](https://github.com/villoro/vnas) repo (Sa
 - Files appear owned by your user (`uid`/`gid` mount options), mode 664/775.
 - `cifs-utils` comes from `packages/apt.txt` / `dnf.txt` (step 10). Same on Pop!_OS and Fedora.
 
-They are not pinned in the COSMIC Files sidebar. **Known problem:** on the tower, COSMIC Files lags whenever a share is
+Only `nas_ssd` is pinned in the COSMIC Files sidebar. `nas_media` is not, so the sidebar does not wake the NAS
+HDD. **Known problem:** on the tower, COSMIC Files lags whenever a share is
 mounted, so step 60's mounts are disabled there by hand. Read [nas-files-lag.md](nas-files-lag.md) before changing
 anything here.
 
