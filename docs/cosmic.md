@@ -52,10 +52,10 @@ On Pop!_OS and Fedora COSMIC, bootstrap step 70 sets the account picture
 through AccountsService after cloning the private `vnas` repo. If GitHub
 access is set up later, the usual rerun of step 70 also restores the picture.
 
-To update the picture, replace `workstation/account-picture.jpg` in the
+To update the picture, replace `workstation/account-picture.png` in the
 private `vnas` repo. On machines with an existing checkout, pull the updated
 `vnas` branch before rerunning step 70. AccountsService accepts an image of
-up to 1 MiB.
+up to 1 MiB. It is a PNG so the round picture keeps its transparent corners.
 
 ## Dock pins (`CosmicAppList`)
 

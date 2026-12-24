@@ -33,7 +33,7 @@ while read -r repo; do
     fi
 done < <(read_list "$ROOT/packages/repos.txt")
 
-picture="$GIT_DIR_BASE/vnas/workstation/account-picture.jpg"
+picture="$GIT_DIR_BASE/vnas/workstation/account-picture.png"
 if [[ -f $picture ]]; then
     "$ROOT/scripts/apply-account-picture.sh" "$picture" ||
         warn "Could not restore the account picture"
