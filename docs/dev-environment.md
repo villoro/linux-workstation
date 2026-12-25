@@ -19,6 +19,8 @@ Not scripted:
 `scripts/35-agents.sh` clones my private `vagents-config` repo to `~/GIT/vagents-config` and runs its
 `install.sh`. That script symlinks my global agent instructions and skills into `~/.claude`, `~/.codex`
 and `~/.agents/skills`; the repo's README has the details.
+If the repo is already cloned and on `main`, the step pulls it first, so `./bootstrap.sh --only 35` also updates a
+machine to the latest rules and skills.
 
 The repo is private, so a fresh machine can't clone it until `gh auth login` is done
 ([manual step 3](manual-setup.md)). Until then the step warns and skips without failing. Run
