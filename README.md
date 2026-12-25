@@ -39,7 +39,7 @@ Send that file when something fails.
 | 20 | `scripts/20-chezmoi.sh` | installs chezmoi, points it at `dotfiles/` (does **not** apply) |
 | 25 | `scripts/25-shell.sh` | makes `~/.bashrc` load `~/.bashrc.d/` (where the dotfiles put my aliases) |
 | 30 | `scripts/30-dev.sh` | uv, nvm + Node, Claude Code, codex, prek |
-| 35 | `scripts/35-agents.sh` | clones my private agent config (`vagents-config`) and links it into Claude Code and Codex; skipped until GitHub login works |
+| 35 | `scripts/35-agents.sh` | clones or updates my private agent config (`vagents-config`) and links it into Claude Code and Codex; skipped until GitHub login works |
 | 36 | `scripts/36-secrets.sh` | sops + age into `~/.local/bin` (no sudo) and your age key; **save the key in KeePass** |
 | 40 | `scripts/40-flatpak.sh` | Flathub + apps from `packages/flatpak.txt`; VLC set as default video player |
 | 50 | `scripts/50-vendor-apps.sh` | Docker, Brave, Chrome, Sublime, Tailscale, MEGA, Orca |
