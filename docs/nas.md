@@ -45,6 +45,12 @@ for a login in the terminal. Press Enter to mount as guest instead.
 
 To redo the login: `sudo rm /etc/samba/credentials-vnas` and re-run step 60.
 
+## SSH
+
+`./bootstrap.sh --only 75` gives this machine SSH access to the NAS (`ssh vnas`), for me and for the agents running on it. It
+runs `scripts/ssh-setup.sh` of the vnas repo, which reads the key from its encrypted secrets. **The age key is the only thing
+to restore from KeePass.** It needs steps 36 and 70 done, and Tailscale up. If something is missing it only warns.
+
 ## Add or change a share
 
 Edit `packages/nas.txt`, then `./bootstrap.sh --only 60`.

@@ -15,6 +15,7 @@ so nothing that needs a login works until steps 1 and 2 are done.
 | 7 | Docker without sudo | `sudo usermod -aG docker $USER`, then log out and in |
 | 8 | **age key in KeePassXC** | step 36 creates `~/.config/sops/age/keys.txt` the first time. **Save the whole file in KeePassXC** (`cat ~/.config/sops/age/keys.txt`); it cannot be recovered. On a rebuild, restore it from KeePassXC to the same path before running step 36 (see [nas.md](nas.md)) |
 | 9 | NAS shares | `./bootstrap.sh --only 36,70` then `./bootstrap.sh --only 10,60`: the NAS login is read from the vnas repo's encrypted secrets, nothing to type (see [nas.md](nas.md)) |
+| 10 | SSH to the NAS | `./bootstrap.sh --only 75`, after steps 6, 8 and 9: the key is read from the vnas repo's encrypted secrets, nothing to export (see [nas.md](nas.md#ssh)) |
 | - | Git author | asked by `chezmoi init` (stored in `~/.config/chezmoi/chezmoi.toml`) |
 
 Step 70 also restores the [desktop account picture](cosmic.md#account-picture) from the private `vnas` checkout.
