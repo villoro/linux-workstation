@@ -18,6 +18,7 @@ Repo purpose and layout: see [README.md](README.md). This file is for AI agents
 - Package names are data: put them in `packages/`, not inline in scripts.
 - Dotfiles live in `dotfiles/` (chezmoi source). Machine-specific values use
   chezmoi templates, not forked files.
+- **No scheduled CI runs** (`schedule:` in a workflow): they consume quota. CI runs on PRs and on demand.
 - Document non-obvious fixes in `docs/` (symptom, cause, fix, distro/version),
   so the next person doesn't rediscover them.
 - Keep changes small and focused: one topic per PR.
