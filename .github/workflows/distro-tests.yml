@@ -1,8 +1,12 @@
 name: Distro tests
 # Runs bootstrap.sh (steps 10,20,30,50) in clean Ubuntu and Fedora containers.
 # Slow (several minutes) because it really installs everything.
+# The weekly run finds what breaks without a change here: renamed packages, dead URLs.
+# GitHub disables it after 60 days without activity in the repo: `gh workflow enable distro-tests.yml`.
 on:
   pull_request:
+  schedule:
+    - cron: "0 5 * * 1"   # Mondays, 05:00 UTC
   workflow_dispatch:
 
 concurrency:
