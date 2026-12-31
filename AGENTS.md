@@ -25,6 +25,8 @@ Repo purpose and layout: see [README.md](README.md). This file is for AI agents
 
 ## Environment notes
 
-- Main machine: Pop!_OS 24.04, COSMIC desktop, bash.
+- Workstation: Pop!_OS 26.04, COSMIC desktop, bash, GTX 1070 (see `docs/nvidia-pascal.md`).
+- Work laptop: Pop!_OS 24.04, COSMIC desktop, bash.
+- Mini PC (Geekom AS6): will get the latest Pop!_OS, not installed yet.
 - Old laptop: Fedora COSMIC; BIOS locked, Secure Boot on (affects third-party
   kernel modules/drivers).

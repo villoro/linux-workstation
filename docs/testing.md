@@ -3,10 +3,10 @@
 ## Containers (no spare machine needed)
 
 ```bash
-tests/docker-test.sh ubuntu          # Ubuntu 24.04, steps 10,20,30,50
+tests/docker-test.sh ubuntu          # Ubuntu 26.04, steps 10,20,30,50
 tests/docker-test.sh fedora          # Fedora 45, same steps
 tests/docker-test.sh fedora --only 10   # just the base packages
-IMAGE=fedora:46 tests/docker-test.sh fedora
+IMAGE=ubuntu:24.04 tests/docker-test.sh ubuntu   # another version, like the one of the work laptop
 ```
 
 Needs docker. CI (`.github/workflows/distro-tests.yml`) runs this for both distros on every PR. The repo is mounted read-only, except
