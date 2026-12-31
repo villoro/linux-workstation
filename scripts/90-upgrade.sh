@@ -7,6 +7,7 @@ set -euo pipefail
 ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # shellcheck source=scripts/lib.sh
 . "$ROOT/scripts/lib.sh"
+start_log upgrade   # for `up`: in a bootstrap run there is already a log
 [[ -n "${PKG_MANAGER:-}" ]] || detect_distro
 
 case "$PKG_MANAGER" in

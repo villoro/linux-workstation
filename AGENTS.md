@@ -13,6 +13,8 @@ Repo purpose and layout: see [README.md](README.md). This file is for AI agents
   must pass `shellcheck`.
 - Must work on both Pop!_OS (apt) and Fedora (dnf). Detect via `/etc/os-release`;
   don't assume one distro.
+- **Logs are mandatory** (traceability): anything that changes the machine calls `start_log` (`scripts/lib.sh`)
+  first and stops if the log can't be written. Never skip the log to make something work.
 - Package names are data: put them in `packages/`, not inline in scripts.
 - Dotfiles live in `dotfiles/` (chezmoi source). Machine-specific values use
   chezmoi templates, not forked files.
