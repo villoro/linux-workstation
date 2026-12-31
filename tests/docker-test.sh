@@ -10,7 +10,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOGS="$ROOT/logs/test-${1:-}"
 case "${1:-}" in
-    ubuntu) IMAGE="${IMAGE:-ubuntu:24.04}"
+    ubuntu) IMAGE="${IMAGE:-ubuntu:26.04}"
             PREP='userdel -r ubuntu 2>/dev/null; apt-get update -qq && apt-get install -y -qq sudo curl ca-certificates >/dev/null' ;;
     fedora) IMAGE="${IMAGE:-fedora:45}"
             # sysctl shim: some rpms (megasync) write kernel settings in %post, which containers forbid

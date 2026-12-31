@@ -7,7 +7,9 @@ portable config files and troubleshooting docs.
 
 | Distro | Package manager | Machine | Tested |
 |---|---|---|---|
-| Pop!_OS 24.04 (COSMIC) | apt + flatpak | main work machine | in a Ubuntu 24.04 container; installed here by hand |
+| Pop!_OS 26.04 (COSMIC) | apt + flatpak | workstation (GTX 1070) | in a Ubuntu 26.04 container |
+| Pop!_OS 26.04 (COSMIC) | apt + flatpak | mini PC (Geekom AS6), not installed yet | in a Ubuntu 26.04 container |
+| Pop!_OS 24.04 (COSMIC) | apt + flatpak | work laptop | by hand: `IMAGE=ubuntu:24.04 tests/docker-test.sh ubuntu` |
 | Fedora 45 COSMIC | dnf + flatpak | old work laptop (locked BIOS, Secure Boot) | in a Fedora 45 container, and a full real run on a fresh Fedora 45 install (all steps OK, see [docs/fedora-first-run.md](docs/fedora-first-run.md)) |
 
 The flatpak step (40) and desktop pieces (COSMIC, Secure Boot, drivers) can't be tested in
