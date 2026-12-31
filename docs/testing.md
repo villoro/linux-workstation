@@ -4,9 +4,9 @@
 
 ```bash
 tests/docker-test.sh ubuntu          # Ubuntu 24.04, steps 10,20,30,50
-tests/docker-test.sh fedora          # Fedora 43, same steps
+tests/docker-test.sh fedora          # Fedora 45, same steps
 tests/docker-test.sh fedora --only 10   # just the base packages
-IMAGE=fedora:44 tests/docker-test.sh fedora
+IMAGE=fedora:46 tests/docker-test.sh fedora
 ```
 
 Needs docker. CI (`.github/workflows/distro-tests.yml`) runs this for both distros on every PR. The repo is mounted read-only, except
