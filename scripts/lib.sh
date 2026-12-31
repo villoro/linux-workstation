@@ -5,6 +5,20 @@ log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33mWARN:\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 
+# start_log <name>: copy all the output to logs/<name>-<timestamp>.log (gitignored); logs/latest.log points at it.
+# Without a log there is no traceability, so it stops the script if the log can't be written. Call it before any change.
+# Does nothing in a step started by bootstrap.sh, which is already logged. Needs ROOT.
+start_log() {
+    [[ -z "${WORKSTATION_LOG:-}" ]] || return 0
+    local dir="$ROOT/logs"
+    WORKSTATION_LOG="$dir/$1-$(date +%Y%m%d-%H%M%S).log"
+    { mkdir -p "$dir" && : > "$WORKSTATION_LOG" && ln -sf "$(basename "$WORKSTATION_LOG")" "$dir/latest.log"; } 2>/dev/null \
+        || die "Cannot write the log in $dir. Logs are mandatory, so nothing was run."
+    export WORKSTATION_LOG
+    exec > >(tee -a "$WORKSTATION_LOG") 2>&1
+    log "Logging to $WORKSTATION_LOG"
+}
+
 have() { command -v "$1" >/dev/null 2>&1; }
 
 # Sets DISTRO_ID and PKG_MANAGER (apt|dnf) from /etc/os-release.
