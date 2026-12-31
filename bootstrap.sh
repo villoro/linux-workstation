@@ -22,8 +22,8 @@ done
 [[ $EUID -ne 0 ]] || die "Do not run as root; sudo is used where needed."
 
 # Log everything to logs/bootstrap-<timestamp>.log (gitignored); logs/latest.log points at it.
-# Skipped for --dry-run. sudo and chezmoi prompts still work (they use the terminal directly).
-if (( ! DRY_RUN )) && mkdir -p "$ROOT/logs" 2>/dev/null; then
+# Skipped for --dry-run and when logs/ is read-only (container tests). sudo and chezmoi prompts still work (they use the terminal directly).
+if (( ! DRY_RUN )) && mkdir -p "$ROOT/logs" 2>/dev/null && [[ -w "$ROOT/logs" ]]; then
     LOG_FILE="$ROOT/logs/bootstrap-$(date +%Y%m%d-%H%M%S).log"
     ln -sf "$(basename "$LOG_FILE")" "$ROOT/logs/latest.log"
     exec > >(tee -a "$LOG_FILE") 2>&1
